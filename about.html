@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesotho - Kingdom in the Sky</title>
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+    
+    <!-- SMOOTH SCROLL ANCHOR -->
+    <div class="scroll-container">
+        
+        <!-- NAVIGATION -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <span class="logo-icon">⛰️</span>
+                    <span>LESOTHO</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#map-section">Explore</a></li>
+                    <li><a href="#panorama">360°</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero">
+            <div class="hero-background">
+                <div class="stars"></div>
+                <div class="mountain-bg mountain-1"></div>
+                <div class="mountain-bg mountain-2"></div>
+                <div class="mountain-bg mountain-3"></div>
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Discover the<br><span class="gradient-text">Kingdom in the Sky</span></h1>
+                    <p class="hero-subtitle">Explore breathtaking landscapes, rich culture, and hidden wonders of Lesotho</p>
+                    <button class="btn btn-primary" onclick="document.querySelector('#map-section').scrollIntoView({behavior: 'smooth'})">
+                        Start Exploring
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="hero-scroll-indicator">
+                    <div class="scroll-mouse">
+                        <div class="scroll-wheel"></div>
+                    </div>
+                    <p>Scroll to explore</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE MAP & LANDMARKS -->
+        <section id="map-section" class="map-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Explore<br><span class="gradient-text">Major Landmarks</span></h2>
+                    <p>Click markers to discover fascinating destinations</p>
+                </div>
+
+                <div class="map-wrapper">
+                    <div id="map" class="leaflet-map"></div>
+                </div>
+
+                <div class="landmarks-grid">
+                    <div class="landmark-card" data-landmark="maseru">
+                        <div class="landmark-header">
+                            <h3>Maseru</h3>
+                            <span class="landmark-tag">Capital</span>
+                        </div>
+                        <p class="landmark-desc">Vibrant capital city founded in 1869, nestled in a scenic valley</p>
+                    </div>
+                    <div class="landmark-card" data-landmark="thaba-bosiu">
+                        <div class="landmark-header">
+                            <h3>Thaba Bosiu</h3>
+                            <span class="landmark-tag">Historic</span>
+                        </div>
+                        <p class="landmark-desc">Legendary mountain fortress of King Moshoeshoe I</p>
+                    </div>
+                    <div class="landmark-card" data-landmark="maletsunyane">
+                        <div class="landmark-header">
+                            <h3>Maletsunyane Falls</h3>
+                            <span class="landmark-tag">Nature</span>
+                        </div>
+                        <p class="landmark-desc">192m single-drop waterfall, Africa's highest</p>
+                    </div>
+                    <div class="landmark-card" data-landmark="katse">
+                        <div class="landmark-header">
+                            <h3>Katse Dam</h3>
+                            <span class="landmark-tag">Engineering</span>
+                        </div>
+                        <p class="landmark-desc">Second highest dam in Africa with stunning views</p>
+                    </div>
+                    <div class="landmark-card" data-landmark="malealea">
+                        <div class="landmark-header">
+                            <h3>Malealea</h3>
+                            <span class="landmark-tag">Adventure</span>
+                        </div>
+                        <p class="landmark-desc">Adventure hub for hiking, trekking, and pony rides</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 360° PANORAMA VIEWER -->
+        <section id="panorama" class="panorama-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>360° Panorama<br><span class="gradient-text">Mountain View</span></h2>
+                    <p>Drag to explore the immersive view</p>
+                </div>
+
+                <div class="panorama-wrapper">
+                    <div class="panorama-viewer" id="panoramaViewer">
+                        <div class="panorama-image"></div>
+                    </div>
+                    <div class="panorama-info">
+                        <i class="fas fa-hand"></i>
+                        <p>Click and drag to rotate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section id="timeline" class="timeline-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Journey Through<br><span class="gradient-text">Time</span></h2>
+                    <p>Lesotho's rich historical narrative</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">1822</span>
+                            <h3>Kingdom Founded</h3>
+                            <p>King Moshoeshoe I unified the Basotho people and established the mountain kingdom as a sanctuary from colonial expansion.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">1868</span>
+                            <h3>British Protectorate</h3>
+                            <p>Lesotho becomes a British High Commission Territory, preserving independence while maintaining cultural identity.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">1966</span>
+                            <h3>Independence</h3>
+                            <p>October 4, 1966 marks Lesotho's full independence from British rule, becoming a sovereign nation.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">1970</span>
+                            <h3>Kingdom Status</h3>
+                            <p>Lesotho officially becomes a Kingdom with constitutional monarchy governance and King Moshoeshoe II.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">Today</span>
+                            <h3>Modern Era</h3>
+                            <p>Lesotho thrives as a democratic nation, blending ancient traditions with contemporary development and global tourism.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section id="stats" class="stats-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>By The<br><span class="gradient-text">Numbers</span></h2>
+                    <p>Fascinating facts about the Kingdom</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="100">0</div>
+                        <p class="stat-unit">+</p>
+                        <p class="stat-label">Mountain Peaks</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="3482">0</div>
+                        <p class="stat-unit">m</p>
+                        <p class="stat-label">Highest Peak</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="150">0</div>
+                        <p class="stat-unit">+</p>
+                        <p class="stat-label">Wildlife Species</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="30000">0</div>
+                        <p class="stat-unit">km²</p>
+                        <p class="stat-label">Land Area</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY -->
+        <section id="gallery" class="gallery-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Visual<br><span class="gradient-text">Journey</span></h2>
+                    <p>The breathtaking beauty of Lesotho</p>
+                </div>
+
+                <div class="gallery-container">
+                    <div class="gallery-carousel" id="galleryCarousel">
+                        <!-- Gallery items inserted here -->
+                    </div>
+                    <button class="gallery-btn prev" onclick="prevGallery()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="gallery-btn next" onclick="nextGallery()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Modal -->
+            <div class="gallery-modal" id="galleryModal">
+                <span class="modal-close" onclick="closeGalleryModal()">&times;</span>
+                <div class="modal-content">
+                    <img id="modalImage" src="" alt="">
+                    <div class="modal-info">
+                        <h3 id="modalTitle"></h3>
+                        <p id="modalDesc"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SECTION -->
+        <section id="quiz" class="quiz-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Test Your<br><span class="gradient-text">Knowledge</span></h2>
+                    <p>How well do you know the Kingdom?</p>
+                </div>
+
+                <div class="quiz-wrapper">
+                    <div class="quiz-card" id="quizCard">
+                        <div class="quiz-header">
+                            <div class="quiz-progress">
+                                <span id="currentQuestion">1</span> / <span id="totalQuestions">5</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+
+                        <h3 id="quizQuestion" class="quiz-question">Question</h3>
+
+                        <div class="quiz-options" id="quizOptions"></div>
+
+                        <div class="quiz-controls">
+                            <button class="btn btn-secondary" onclick="nextQuestion()">Next</button>
+                            <button class="btn btn-outline" onclick="resetQuiz()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-score hidden" id="quizScore">
+                        <h2>Your Score</h2>
+                        <div class="score-display" id="scoreDisplay">0/5</div>
+                        <p id="scoreMessage"></p>
+                        <button class="btn btn-primary" onclick="resetQuiz()">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEATHER & TRAVEL INFO -->
+        <section id="weather" class="weather-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Travel<br><span class="gradient-text">Information</span></h2>
+                    <p>Plan your adventure</p>
+                </div>
+
+                <div class="travel-grid">
+                    <div class="weather-card">
+                        <h3>Maseru Weather</h3>
+                        <div class="weather-display">
+                            <div class="weather-icon">🌤️</div>
+                            <div class="weather-info">
+                                <div class="temp">18°C</div>
+                                <div class="condition">Partly Cloudy</div>
+                                <div class="details">Humidity: 65% | Wind: 12 km/h</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tips-card">
+                        <h3>Quick Tips</h3>
+                        <ul class="tips-list">
+                            <li><span class="icon">📅</span> Best visit: Sept - May</li>
+                            <li><span class="icon">����</span> Bring warm layers for highlands</li>
+                            <li><span class="icon">💱</span> Currency: Loti (LSL)</li>
+                            <li><span class="icon">🗣️</span> Language: Sesotho & English</li>
+                        </ul>
+                    </div>
+
+                    <div class="culture-card">
+                        <h3>Cultural Highlights</h3>
+                        <ul class="culture-list">
+                            <li><span class="icon">🛍️</span> Basotho blankets - UNESCO heritage</li>
+                            <li><span class="icon">🎭</span> Traditional music & dance</li>
+                            <li><span class="icon">🏔️</span> Mountain festivals</li>
+                            <li><span class="icon">🎨</span> Local crafts & art</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHARE SECTION -->
+        <section id="sharing" class="sharing-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Share Your<br><span class="gradient-text">Discovery</span></h2>
+                    <p>Spread the word about beautiful Lesotho</p>
+                </div>
+
+                <div class="share-wrapper">
+                    <div class="share-buttons">
+                        <button class="share-btn twitter" onclick="shareOnTwitter()" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </button>
+                        <button class="share-btn whatsapp" onclick="shareOnWhatsApp()" title="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </button>
+                        <button class="share-btn facebook" onclick="shareOnFacebook()" title="Share on Facebook">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </button>
+                        <button class="share-btn bookmark" onclick="toggleBookmark()" title="Bookmark Page">
+                            <i class="far fa-bookmark" id="bookmarkIcon"></i>
+                            <span>Bookmark</span>
+                        </button>
+                    </div>
+
+                    <div class="facts-section">
+                        <h3>Share a Fun Fact</h3>
+                        <div class="facts-buttons">
+                            <button class="fact-btn" onclick="shareFact('Lesotho is the ONLY country completely surrounded by another nation! 🏔️')">
+                                Surrounded Country
+                            </button>
+                            <button class="fact-btn" onclick="shareFact('Basotho blankets are UNESCO Intangible Cultural Heritage! 🛍️')">
+                                UNESCO Heritage
+                            </button>
+                            <button class="fact-btn" onclick="shareFact('Thabana Ntlenyana peak is 3,482m - the highest point in southern Africa! ⛰️')">
+                                Highest Peak
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Lesotho</h4>
+                    <p>Kingdom in the Sky - An interactive celebration of beauty, culture, and adventure</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#map-section">Explore</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kingdom in the Sky. Designed with ❤️ by Bohlokoa11</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="about.js"></script>
+    <script src="api-client.js"></script>
+</body>
+</html>

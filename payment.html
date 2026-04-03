@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KingdomQuest - Secure Payment</title>
+    <link rel="stylesheet" href="payment.css">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Decorative Elements -->
+        <div class="glow-orb"></div>
+        <div class="side-gradient"></div>
+        <div class="floating-ring ring-1"></div>
+        <div class="floating-ring ring-2"></div>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-text">
+                    <div class="sub-headline">
+                        <div class="line"></div>
+                        <span>Secure Payment Gateway</span>
+                    </div>
+                    <h1>Secure Your <span class="outline-text">Payment</span></h1>
+                    <p style="color: white; opacity: 0.9; line-height: 1.6;">
+                        Choose your preferred payment method and complete your transaction securely. All payments are encrypted and protected by advanced security protocols.
+                    </p>
+                </div>
+
+                <!-- Payment Cards -->
+                <div class="cards-container">
+                    <!-- Card Payment -->
+                    <div class="card card-1" onclick="openModal('card-modal')">
+                        <div class="card-header">
+                            <span class="visa-logo">VISA</span>
+                            <div class="chip"></div>
+                        </div>
+                        <div class="card-number">•••• •••�� •••• 4242</div>
+                        <div class="card-footer">
+                            <div>
+                                <div class="expiry">
+                                    <span class="label">Expires</span>
+                                    <span class="value">12/26</span>
+                                </div>
+                            </div>
+                            <div class="circles">
+                                <div class="circle"></div>
+                                <div class="circle"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- M-Pesa Payment -->
+                    <div class="card card-2" onclick="openModal('mpesa-modal')">
+                        <div class="wallet-name">M-PESA</div>
+                        <div style="margin-top: 20px; font-size: 28px;">📱</div>
+                        <div class="wallet-address">+254 700 000 000</div>
+                        <div style="margin-top: auto; font-size: 12px; color: rgba(255, 255, 255, 0.6);">Mobile Money Wallet</div>
+                    </div>
+
+                    <!-- EcoCash Payment -->
+                    <div class="card card-3" onclick="openModal('ecocash-modal')">
+                        <div class="wallet-name">ECOCASH</div>
+                        <div style="margin-top: 20px; font-size: 28px;">💚</div>
+                        <div class="wallet-address">+263 771 000 000</div>
+                        <div style="margin-top: auto; font-size: 12px; color: rgba(255, 255, 255, 0.6);">Digital Wallet</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===== Card Payment Modal ===== -->
+    <div class="modal" id="card-modal">
+        <div class="modal-content">
+            <h2>💳 Card Payment</h2>
+            <form id="card-form">
+                <label for="card-holder">Card Holder Name</label>
+                <input type="text" id="card-holder" placeholder="John Doe" required>
+                <div class="error-message" id="card-holder-error"></div>
+
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                <div class="error-message" id="card-number-error"></div>
+
+                <div class="row">
+                    <div>
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                        <div class="error-message" id="expiry-error"></div>
+                    </div>
+                    <div>
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                        <div class="error-message" id="cvv-error"></div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal-buttons">
+                <button class="pay-btn" onclick="processCardPayment()">Pay Now</button>
+                <button class="close-modal-btn" onclick="closeModal('card-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== M-Pesa Modal ===== -->
+    <div class="modal" id="mpesa-modal">
+        <div class="modal-content">
+            <h2>📱 M-Pesa Payment</h2>
+            <form id="mpesa-form">
+                <label for="mpesa-phone">Phone Number</label>
+                <input type="tel" id="mpesa-phone" placeholder="+254 700 000 000" required>
+                <div class="error-message" id="mpesa-phone-error"></div>
+
+                <label for="mpesa-amount">Amount (KES)</label>
+                <input type="number" id="mpesa-amount" placeholder="500" min="1" required>
+                <div class="error-message" id="mpesa-amount-error"></div>
+            </form>
+
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 12px; margin: 15px 0;">
+                <p style="font-size: 12px; color: rgba(255, 255, 255, 0.6);">
+                    ℹ️ You will receive a prompt on your phone to enter your M-Pesa PIN to complete the payment.
+                </p>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="pay-btn" onclick="processMpesaPayment()">Send Request</button>
+                <button class="close-modal-btn" onclick="closeModal('mpesa-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== EcoCash Modal ===== -->
+    <div class="modal" id="ecocash-modal">
+        <div class="modal-content">
+            <h2>💚 EcoCash Payment</h2>
+            <form id="ecocash-form">
+                <label for="ecocash-phone">Phone Number</label>
+                <input type="tel" id="ecocash-phone" placeholder="+263 771 000 000" required>
+                <div class="error-message" id="ecocash-phone-error"></div>
+
+                <label for="ecocash-amount">Amount (ZWL)</label>
+                <input type="number" id="ecocash-amount" placeholder="1000" min="1" required>
+                <div class="error-message" id="ecocash-amount-error"></div>
+            </form>
+
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 12px; margin: 15px 0;">
+                <p style="font-size: 12px; color: rgba(255, 255, 255, 0.6);">
+                    ℹ️ You will receive a prompt on your phone to enter your EcoCash PIN to complete the payment.
+                </p>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="pay-btn" onclick="processEcocashPayment()">Send Request</button>
+                <button class="close-modal-btn" onclick="closeModal('ecocash-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Success Modal ===== -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="success-icon">✓</div>
+            <div class="success-text">
+                <h2 id="success-title">Payment Successful!</h2>
+                <p id="success-message">Your payment has been processed successfully.</p>
+                <div class="transaction-id">
+                    TXN ID: <span id="txn-id">TXN-0000000000</span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="pay-btn" onclick="closeModal('success-modal')">Done</button>
+            </div>
+        </div>
+    </div>
+<!-- At the bottom, before payment.js -->
+<script src="api-client.js" defer></script>
+<script src="payment.js" defer></script>
+</body>
+</html>

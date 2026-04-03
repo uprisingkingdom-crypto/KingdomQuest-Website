@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Premium Tour Guide - Deluxe Edition</title>
+    <link rel="stylesheet" href="tourguide.css">
+
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-logo" id="appBrand">🌍 TourGuide Deluxe</div>
+
+        <div class="navbar-stats">
+            <div class="stat-item lang-wrap">
+                <span class="lang-label" id="langLabel">🌐 Language</span>
+                <select class="lang-select" id="langSelect" aria-label="Language selector">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="zh-Hans">中文（普通话）</option>
+                </select>
+            </div>
+
+            <div class="stat-item">
+                <span id="navWelcomeLabel">👤 Welcome:</span>
+                <div class="stat-badge" id="userName">Explorer</div>
+            </div>
+            <div class="stat-item">
+                <span id="navPointsLabel">Points:</span>
+                <div class="stat-badge" id="navPoints">0</div>
+            </div>
+            <div class="stat-item">
+                <span id="navLevelLabel">Level:</span>
+                <div class="stat-badge" id="navLevel">Novice</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <!-- Hero Section -->
+        <section class="parallax-hero">
+            <div class="hero-content">
+                <h1 id="heroTitle">🌟 Discover the World</h1>
+                <p id="heroSubtitle">Your Ultimate Interactive Tour Experience</p>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="section" id="welcomeSection" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));">
+            <div class="section-content">
+                <div class="welcome-grid">
+                    <div>
+                        <h2 id="welcomeTitle" style="font-size: 2.5rem; color: white; margin-bottom: 40px;">Start Your Adventure</h2>
+                        <div class="welcome-stats">
+                            <div class="stat-box">
+                                <h3 id="statLocations">📍 Locations</h3>
+                                <div class="number">6</div>
+                            </div>
+                            <div class="stat-box">
+                                <h3 id="statRewards">🎁 Rewards</h3>
+                                <div class="number">∞</div>
+                            </div>
+                            <div class="stat-box">
+                                <h3 id="statAIGuide">🎙️ AI Guide</h3>
+                                <div class="number">24/7</div>
+                            </div>
+                            <div class="stat-box">
+                                <h3 id="statFeatures">⭐ Features</h3>
+                                <div class="number">15+</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="welcome-form-box">
+                        <h2 id="welcomeExplorer">Welcome, Explorer!</h2>
+                        <div class="form-group">
+                            <label id="nameLabel">Your Name</label>
+                            <input type="text" id="nameInput" placeholder="Enter your name..." />
+                        </div>
+                        <button class="btn-primary" onclick="proceedToLocationSelection()" id="selectDestinationBtn">🗺️ Select Destination</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Selection Section -->
+        <section class="section location-selection" id="locationSelection" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.2));">
+            <div class="section-content">
+                <h2 class="section-title" id="chooseDestinationTitle">🗺️ Choose Your Destination</h2>
+                <div class="locations-grid" id="locationsGrid"></div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn-primary" onclick="startTourWithLocation()" style="width: 300px;" id="beginTourBtn">🚀 Begin Tour</button>
+                    <button class="btn-secondary" onclick="backToWelcome()" style="width: 300px; margin-top: 15px;" id="backBtn">⬅️ Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tour Section -->
+        <section class="section tour-section" id="tourSection" style="display: none; background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(99, 102, 241, 0.2));">
+            <div class="section-content">
+                <h2 class="section-title" id="tourTitle">🎬 Tour in Progress</h2>
+
+                <div class="tour-grid">
+                    <!-- Tour Info (Left) -->
+                    <div class="tour-info">
+                        <h3 id="locationNameDisplay">Location Name</h3>
+
+                        <div class="narrator-box">
+                            <div class="narrator-text" id="narratorText">🎙️ Your AI tour guide is preparing the narration...</div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span id="tourProgressLabel">Tour Progress</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="mainProgressBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="controls-grid">
+                            <button class="control-btn" onclick="startTourControl()" id="startBtn">▶️ Start</button>
+                            <button class="control-btn" onclick="pauseTour()" id="pauseBtn" disabled>⏸️ Pause</button>
+                            <button class="control-btn" onclick="resumeTour()" id="resumeBtn" disabled>▶️ Resume</button>
+                            <button class="control-btn" onclick="repeatTour()" id="repeatBtn">🔄 Repeat</button>
+                            <button class="control-btn" onclick="saveTour()" id="saveBtn">💾 Save</button>
+                            <button class="control-btn" onclick="endTour()" id="endBtn">❌ End</button>
+                        </div>
+                    </div>
+
+                    <!-- Livestream (Right) -->
+                    <div class="livestream-container">
+                        <h3 style="color: white; margin-bottom: 20px;" id="liveBroadcastingTitle">📺 Live Broadcasting</h3>
+
+                        <div class="platform-tabs">
+                            <button class="platform-tab active" onclick="switchLivestream('facebook', event)" id="tabFacebook">👍 Facebook</button>
+                            <button class="platform-tab" onclick="switchLivestream('tiktok', event)" id="tabTiktok">🎵 TikTok</button>
+                            <button class="platform-tab" onclick="switchLivestream('youtube', event)" id="tabYoutube">▶️ YouTube</button>
+                        </div>
+
+                        <div class="livestream-box">
+                            <div class="livestream-content">
+                                <div id="livestreamTitle">🎥 Facebook Live</div>
+                                <div style="font-size: 14px; margin-top: 10px; opacity: 0.7;" id="livestreamPlaceholder">Placeholder Stream</div>
+                            </div>
+                        </div>
+
+                        <div class="platform-buttons">
+                            <button onclick="loginToPlatform('facebook')" id="loginFacebookBtn">📱 Login Facebook</button>
+                            <button onclick="loginToPlatform('tiktok')" id="loginTiktokBtn">🎵 Login TikTok</button>
+                            <button onclick="loginToPlatform('youtube')" id="loginYoutubeBtn">🔑 Login YouTube</button>
+                        </div>
+
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 12px;">
+                            <p style="color: rgba(255,255,255,0.8); font-size: 13px; margin-bottom: 10px;" id="shareYourTourLabel">📤 Share your tour:</p>
+                            <button class="btn-secondary" onclick="shareTour()" style="width: 100%;" id="shareBtn">Share on Social Media</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Dashboard Section -->
+        <section class="section health-premium" id="healthSection" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(245, 158, 11, 0.2));">
+            <div class="section-content">
+                <div class="health-header">
+                    <h3 id="healthTitle">❤️ Live Health Monitoring</h3>
+                    <button class="device-toggle" onclick="toggleHealthDevice()" id="deviceToggle">🔌 Connect Device</button>
+                </div>
+
+                <div class="health-grid" id="healthGrid">
+                    <div class="health-card" id="heartCard">
+                        <h4 id="heartRateTitle">❤️ Heart Rate</h4>
+                        <div class="circular-progress-wrapper">
+                            <div class="circular-progress" style="--progress: 216deg;">
+                                <div class="circular-progress-value">
+                                    <div class="number" id="heartValue">72</div>
+                                    <div class="unit">bpm</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="health-status">
+                            <div class="status-dot"></div>
+                            <span id="heartStatus">Disconnected</span>
+                        </div>
+                    </div>
+
+                    <div class="health-card" id="oxygenCard">
+                        <h4 id="oxygenTitle">💨 Oxygen Level</h4>
+                        <div class="circular-progress-wrapper">
+                            <div class="circular-progress" style="--progress: 353deg;">
+                                <div class="circular-progress-value">
+                                    <div class="number" id="oxygenValue">98</div>
+                                    <div class="unit">%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="health-status">
+                            <div class="status-dot"></div>
+                            <span id="oxygenStatus">Disconnected</span>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <h4 id="stepsTitle">👟 Steps</h4>
+                        <div class="circular-progress-wrapper">
+                            <div class="circular-progress" style="--progress: 126deg;">
+                                <div class="circular-progress-value">
+                                    <div class="number" id="stepsValue">3.5k</div>
+                                    <div class="unit" id="stepsUnit">steps</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="health-status">
+                            <div class="status-dot"></div>
+                            <span id="stepsStatus">Disconnected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="health-chart">
+                    <h5 id="todayActivityTitle">📊 Today's Activity</h5>
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span id="heartAvgLabel">Heart Rate Average</span>
+                            <span id="heartAvg">72 bpm</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-bar-fill" id="heartChart" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span id="oxygenAvgLabel">Oxygen Level</span>
+                            <span id="oxygenAvg">98%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-bar-fill" id="oxygenChart" style="width: 98%;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span id="stepsProgressLabel">Steps Progress</span>
+                            <span id="stepsPercent">35%</span>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-bar-fill" id="stepsChart" style="width: 35%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="tourguide.js"></script>
+</body>
+</html>

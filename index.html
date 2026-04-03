@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KingdomQuest | Discover Lesotho</title>
+  <meta name="description" content="Interactive travel companion for Lesotho — plan trips, explore maps, and preview the highlands.">
+  <meta property="og:title" content="KingdomQuest | Discover Lesotho">
+  <meta property="og:description" content="A modern interactive travel companion for exploring Lesotho.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80">
+  <meta property="og:url" content="https://example.com/kingdomquest-lesotho">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="hero" class="hero-section" aria-label="Welcome to Lesotho">
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-backdrop__image"></div>
+      <div class="ambient-backdrop__veil"></div>
+    </div>
+
+    <div class="app-shell">
+      <header class="hero-bar">
+        <div class="hero-text">
+          <p class="hero-explore">Explore</p>
+          <h1 class="hero-title"><span class="hero-title__script">Kingdom</span> Lesotho</h1>
+          <p class="tagline" id="hero-subtitle">Mountains cradle the sky; blankets ripple with song; your footsteps become a legend.</p>
+        </div>
+
+        <div class="hero-details glass-card" id="hero-details">
+          <p class="hero-details__kicker" id="hero-kicker">Destinations</p>
+          <h2 class="hero-details__title" id="hero-detail-title">Peaks &amp; Passes</h2>
+          <p class="hero-details__desc" id="hero-detail-desc">
+            Follow ridgelines like verses across the sky—highland routes that reward the patient and the brave.
+          </p>
+          <div class="hero-details__actions">
+            <a class="btn btn-primary" id="hero-explore-more" href="#filter-slider">Explore more</a>
+            <button type="button" class="btn btn-secondary" id="hero-pause" aria-pressed="false">Pause rotation</button>
+          </div>
+          <div class="hero-thumbs" id="hero-thumbs" role="tablist" aria-label="Featured themes"></div>
+        </div>
+
+        <div class="hero-ambient" aria-hidden="true">
+          <div class="hero-bg" id="hero-bg">
+            <div class="hero-bg__slide is-active" data-key="destinations" data-title="Peaks &amp; Passes" data-desc="Follow ridgelines like verses across the sky—highland routes that reward the patient and the brave." data-target="#filter-slider" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="cuisine" data-title="Smoke &amp; Spice" data-desc="Pap-ya-maize, moroho greens, and roadside warmth—taste the kingdom's heartbeat." data-target="#cuisine-events" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="transport" data-title="Roads as Stories" data-desc="Drive the switchbacks with confidence—measure distance, respect weather, plan buffers." data-target="#transport-safety" style="background-image:url('https://images.unsplash.com/photo-1551524160-4a36e4d077ef?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="lodging" data-title="Warm Hearths" data-desc="Frosted windows, quiet comfort, and highland sleep—choose your base, then climb into silence." data-target="#map" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="events" data-title="Lantern Festivals" data-desc="Festivals that glow like lanterns—layer your dates with music, art, and community." data-target="#cuisine-events" style="background-image:url('https://images.unsplash.com/photo-1513475382583-d06e58bcb0e0?w=1920&amp;q=85');"></div>
+          </div>
+          <div class="hero-cloud hero-cloud--1"></div>
+          <div class="hero-cloud hero-cloud--2"></div>
+          <div class="hero-cloud hero-cloud--3"></div>
+          <div class="birds-layer">
+            <svg class="bird bird--1" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8 38 C24 18, 40 18, 52 38 C64 58, 84 58, 110 38" fill="none" stroke="rgba(245,245,255,0.65)" stroke-width="3" stroke-linecap="round"/><path d="M58 38 C64 26, 78 26, 86 38 C78 48, 64 48, 58 38" fill="none" stroke="rgba(245,245,255,0.32)" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="bird bird--2" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 42 C26 26, 42 26, 56 42 C68 56, 84 56, 112 42" fill="none" stroke="rgba(245,245,255,0.6)" stroke-width="3" stroke-linecap="round"/><path d="M60 42 C66 32, 78 32, 86 42 C78 50, 66 50, 60 42" fill="none" stroke="rgba(245,245,255,0.28)" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="bird bird--3" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6 34 C22 16, 40 16, 52 34 C64 52, 86 52, 114 34" fill="none" stroke="rgba(245,245,255,0.55)" stroke-width="3" stroke-linecap="round"/><path d="M52 34 C58 22, 76 22, 84 34 C76 44, 58 44, 52 34" fill="none" stroke="rgba(245,245,255,0.26)" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <label class="sr-only" for="lang-select">Language</label>
+          <select id="lang-select" class="control-select" aria-label="Interface language">
+            <option value="en">English</option>
+            <option value="st">Sesotho</option>
+            <option value="fr">French</option>
+          </select>
+          <button type="button" id="toggle-dark" class="btn btn-secondary btn-small" aria-pressed="false">Theme</button>
+          <button type="button" id="font-dec" class="btn btn-secondary btn-small" aria-label="Decrease font size">A−</button>
+          <button type="button" id="font-inc" class="btn btn-secondary btn-small" aria-label="Increase font size">A+</button>
+          <button type="button" id="toggle-left-panel" class="btn btn-ghost mobile-only" aria-expanded="false" data-i18n="togglePanel">Planner</button>
+        </div>
+      </header>
+    </div>
+  </section>
+
+  <div id="smart-alerts" class="smart-alerts" role="status" aria-live="polite"></div>
+
+  <div class="dashboard-grid">
+    <aside id="left-panel" class="left-panel" aria-label="Trip planning">
+      <section class="panel-block ai-panel" aria-labelledby="ai-panel-title">
+        <h2 id="ai-panel-title" class="panel-title" data-i18n="aiAssist">AI travel circle</h2>
+        <p class="panel-hint" data-i18n="aiHint">GPT weaves the verse; Gemini paints the map; Claude guards your way.</p>
+        <div class="orchestrator-status" id="orchestrator-status">
+          <span class="pill pill-gpt">GPT</span>
+          <span class="pill pill-gemini">Gemini</span>
+          <span class="pill pill-claude">Claude</span>
+        </div>
+        <div class="tripgenie-bar" role="group" aria-label="Trip data">
+          <button type="button" id="btn-share" class="btn btn-secondary btn-small" data-i18n="shareTrip">Share trip</button>
+          <button type="button" id="btn-import" class="btn btn-secondary btn-small" data-i18n="importTrip">Import</button>
+          <button type="button" id="btn-export-json" class="btn btn-secondary btn-small" data-i18n="exportTrip">Export</button>
+        </div>
+
+        <form class="planner-form" id="planner-form" aria-label="Trip planning">
+          <label for="district-dropdown" data-i18n="districtLabel">District</label>
+          <select id="district-dropdown" name="district">
+            <option value="maseru">Maseru</option>
+            <option value="leribe">Leribe</option>
+            <option value="berea">Berea</option>
+            <option value="mafeteng">Mafeteng</option>
+            <option value="mohaleshoek">Mohale's Hoek</option>
+            <option value="quthing">Quthing</option>
+            <option value="qachasnek">Qacha's Nek</option>
+            <option value="mokhotlong">Mokhotlong</option>
+            <option value="thabatseka">Thaba-Tseka</option>
+            <option value="buthabuthe">Butha-Buthe</option>
+          </select>
+          <div class="grid-2">
+            <div class="field">
+              <label for="start-date" data-i18n="startDate">Start date</label>
+              <input type="date" id="start-date" name="start-date">
+            </div>
+            <div class="field">
+              <label for="travelers" data-i18n="travelers">Travelers</label>
+              <input type="number" id="travelers" name="travelers" min="1" max="12" value="2">
+            </div>
+          </div>
+          <label for="trip-days" data-i18n="daysLabel">Days</label>
+          <input type="number" id="trip-days" name="trip-days" min="1" max="14" value="4">
+          <div class="grid-2">
+            <div class="field">
+              <label for="budget" data-i18n="budget">Budget</label>
+              <select id="budget" name="budget">
+                <option value="low" data-i18n-opt="budgetLow">Budget</option>
+                <option value="mid" selected data-i18n-opt="budgetMid">Mid-range</option>
+                <option value="high" data-i18n-opt="budgetHigh">Luxury</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pace" data-i18n="pace">Pace</label>
+              <select id="pace" name="pace">
+                <option value="gentle" data-i18n-opt="paceGentle">Gentle</option>
+                <option value="balanced" selected data-i18n-opt="paceBalanced">Balanced</option>
+                <option value="packed" data-i18n-opt="pacePacked">Packed</option>
+              </select>
+            </div>
+          </div>
+          <label for="travel-style" data-i18n="styleLabel">Travel style</label>
+          <select id="travel-style" name="travel-style">
+            <option value="slow" data-i18n-opt="styleSlow">Slow &amp; contemplative</option>
+            <option value="balanced" selected data-i18n-opt="styleBalanced">Balanced explorer</option>
+            <option value="bold" data-i18n-opt="styleBold">Bold adventurer</option>
+          </select>
+          <fieldset class="interests-fieldset">
+            <legend data-i18n="interestsLegend">Interests</legend>
+            <label class="chk"><input type="checkbox" name="interest" value="heritage" checked> <span data-i18n="intHeritage">Heritage</span></label>
+            <label class="chk"><input type="checkbox" name="interest" value="nature" checked> <span data-i18n="intNature">Nature</span></label>
+            <label class="chk"><input type="checkbox" name="interest" value="adventure"> <span data-i18n="intAdventure">Adventure</span></label>
+            <label class="chk"><input type="checkbox" name="interest" value="cuisine"> <span data-i18n="intCuisine">Cuisine</span></label>
+          </fieldset>
+          <button type="button" id="btn-generate" class="btn btn-primary" data-i18n="generateBtn">Generate poetic itinerary</button>
+        </form>
+
+        <div class="assistant-chat" role="region" aria-label="AI chat" aria-labelledby="chat-title">
+          <div class="chat-head">
+            <h3 id="chat-title" class="chat-title" data-i18n="chatTitle">Trip planner AI</h3>
+            <div class="chat-actions">
+              <button type="button" id="btn-voice" class="btn btn-ghost btn-small" data-i18n="voice">Voice</button>
+              <button type="button" id="btn-reset-chat" class="btn btn-secondary btn-small" data-i18n="resetChat">Reset</button>
+            </div>
+          </div>
+          <div id="chat-thread" class="chat-thread" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div class="chip-row" id="chip-row" aria-label="Quick prompts">
+            <button type="button" class="chip" data-chip="plan" data-i18n="chipPlan">Plan my trip</button>
+            <button type="button" class="chip" data-chip="food" data-i18n="chipFood">Cuisine picks</button>
+            <button type="button" class="chip" data-chip="safety" data-i18n="chipSafety">Safety check</button>
+            <button type="button" class="chip" data-chip="packing" data-i18n="chipPacking">Packing list</button>
+          </div>
+          <div class="chat-input-row">
+            <label class="sr-only" for="chat-input">Message</label>
+            <input type="text" id="chat-input" data-i18n-placeholder="chatPlaceholder" placeholder="Your vibe, constraints, must-sees…" autocomplete="off">
+            <button type="button" id="btn-send" class="btn btn-primary" data-i18n="send">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-block qa-panel" aria-labelledby="qa-title">
+        <h2 id="qa-title" class="panel-title" data-i18n="askTitle">Ask the caravanserai</h2>
+        <div class="qa-input-row">
+          <label class="sr-only" for="travel-question">Question</label>
+          <input type="text" id="travel-question" data-i18n-placeholder="askPlaceholder" placeholder="Transport, lodging, food, safety…" autocomplete="off">
+          <button type="button" id="btn-ask" class="btn btn-secondary" data-i18n="askBtn">Ask</button>
+        </div>
+        <div id="qa-answer" class="qa-answer" role="region" hidden></div>
+      </section>
+
+      <section class="panel-block day-toolbar" aria-labelledby="day-toolbar-title">
+        <div class="day-toolbar-head">
+          <h2 id="day-toolbar-title" class="panel-title" data-i18n="itineraryTitle">Your days</h2>
+          <div class="day-actions">
+            <button type="button" id="btn-add-day" class="btn btn-small" data-i18n="addDay">Add day</button>
+            <button type="button" id="btn-remove-day" class="btn btn-small btn-danger" data-i18n="removeDay">Remove day</button>
+          </div>
+        </div>
+        <p class="panel-hint" data-i18n="reorderHint">Reorder journey: move days earlier or later; filter to focus one sunrise at a time.</p>
+        <div class="day-filters" id="day-filters"></div>
+        <fieldset class="map-toggles" id="map-toggles">
+          <legend class="map-toggles__legend">Map overlays</legend>
+          <label class="chk"><input type="checkbox" id="toggle-weather" checked> <span data-i18n="weatherLayer">Weather tint</span></label>
+          <label class="chk"><input type="checkbox" id="toggle-routes" checked> <span data-i18n="routesLayer">Route line</span></label>
+          <label class="chk"><input type="checkbox" id="toggle-trails" checked> <span>Trails</span></label>
+          <label class="chk"><input type="checkbox" id="toggle-rivers" checked> <span>Rivers</span></label>
+          <label class="chk"><input type="checkbox" id="toggle-mountains" checked> <span>Ridge highlight</span></label>
+        </fieldset>
+      </section>
+
+      <section class="panel-block export-bar" aria-label="Export">
+        <button type="button" id="btn-download-pdf" class="btn btn-secondary" data-i18n="downloadPdf">Download PDF</button>
+        <button type="button" id="btn-download-word" class="btn btn-secondary" data-i18n="downloadWord">Download Word</button>
+        <button type="button" id="btn-download-ics" class="btn btn-secondary" data-i18n="downloadIcs">Add to Calendar</button>
+      </section>
+
+      <div id="itinerary-scroll" class="itinerary-scroll" tabindex="0">
+        <div id="itinerary-cards" class="itinerary-cards"></div>
+      </div>
+    </aside>
+
+    <main class="right-panel" id="main-map">
+      <div id="map" class="map-root" role="application" aria-label="Map of Lesotho" tabindex="0"></div>
+      <div class="map-legend" id="map-legend"></div>
+    </main>
+  </div>
+
+  <div class="page-sections">
+    <section id="features" class="section reveal" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title" class="section-title">Highlights</h2>
+        <p class="section-subtitle">Altitude, taste, and story—three ways into the kingdom.</p>
+      </div>
+      <div id="features-grid" class="features-grid" role="list"></div>
+    </section>
+
+    <section id="value-prop" class="section reveal" aria-labelledby="value-title">
+      <div class="value-card glass-card">
+        <h2 id="value-title" class="section-title">Why KingdomQuest?</h2>
+        <p id="value-poem" class="value-poem"></p>
+        <div class="value-actions">
+          <button type="button" class="btn btn-primary" id="btn-why-quest">Open planning guide</button>
+          <button type="button" class="btn btn-secondary" id="btn-vr-preview" aria-expanded="false" aria-controls="vr-panel">3D highlands</button>
+        </div>
+
+        <div id="vr-panel" class="vr-panel" hidden>
+          <div class="vr-panel__toolbar">
+            <p class="vr-panel__hint" id="kq-three-hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
+            <div class="vr-panel__actions">
+              <button type="button" class="btn btn-secondary btn-small" id="btn-three-reset">Reset view</button>
+              <button type="button" class="btn btn-primary btn-small" id="btn-webxr" hidden>Enter VR</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-small" id="btn-vr-close" aria-label="Close 3D viewer">Close</button>
+          </div>
+          <div id="kq-three-root" class="kq-three-root" role="img" aria-label="Interactive 3D mountain preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="filter-slider" class="section reveal" aria-labelledby="filter-title">
+      <div class="section-head">
+        <h2 id="filter-title" class="section-title">Find your focus</h2>
+        <p class="section-subtitle">Themes that pair with pins on the map.</p>
+      </div>
+      <div class="slider-shell" role="region" aria-label="Themes">
+        <button type="button" class="slider-arrow" id="cat-prev" aria-label="Scroll themes left">◀</button>
+        <div class="category-track" id="category-track"></div>
+        <button type="button" class="slider-arrow" id="cat-next" aria-label="Scroll themes right">▶</button>
+      </div>
+    </section>
+
+    <section id="showcase" class="section reveal" aria-labelledby="showcase-title">
+      <div class="section-head">
+        <h2 id="showcase-title" class="section-title">Highland gallery</h2>
+        <p class="section-subtitle">One carousel—landmarks, seasons, and rhythm.</p>
+      </div>
+      <div class="showcase-wrap glass-card">
+        <div class="swiper kq-showcase" id="kq-showcase-swiper" aria-roledescription="carousel" aria-label="Destination gallery">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1433086966358-548059d931d8?w=1400&amp;q=80" alt="Waterfall mist over cliffs">
+              <span class="kq-showcase__caption">Maletsunyane — mist becomes music</span>
+            </div>
+            <div class="swiper-slide">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&amp;q=80" alt="Mountain plateau at sunset">
+              <span class="kq-showcase__caption">Thaba Bosiu — basalt memory</span>
+            </div>
+            <div class="swiper-slide">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&amp;q=80" alt="Alpine grassland">
+              <span class="kq-showcase__caption">Sehlabathebe — wild edges</span>
+            </div>
+            <div class="swiper-slide">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=1400&amp;q=80" alt="Highland reservoir">
+              <span class="kq-showcase__caption">Katse — water holding the sky</span>
+            </div>
+            <div class="swiper-slide">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551524160-4a36e4d077ef?w=1400&amp;q=80" alt="Snowy highlands">
+              <span class="kq-showcase__caption">AfriSki — winter crown</span>
+            </div>
+            <div class="swiper-slide">
+              <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513475382583-d06e58bcb0e0?w=1400&amp;q=80" alt="Culture and books">
+              <span class="kq-showcase__caption">Morija — art &amp; stories</span>
+            </div>
+          </div>
+          <div class="swiper-pagination" aria-hidden="true"></div>
+          <button type="button" class="swiper-button-prev" aria-label="Previous slide"></button>
+          <button type="button" class="swiper-button-next" aria-label="Next slide"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan-visit" class="section reveal" aria-labelledby="plan-visit-title">
+      <div class="section-head">
+        <h2 id="plan-visit-title" class="section-title">Plan your visit</h2>
+        <p class="section-subtitle">Practical keys—open each when you need it.</p>
+      </div>
+      <div id="visit-grid" class="visit-grid"></div>
+    </section>
+
+    <section id="cuisine-events" class="section reveal" aria-labelledby="cuisine-title">
+      <div class="section-head">
+        <h2 id="cuisine-title" class="section-title">Cuisine &amp; events</h2>
+        <p class="section-subtitle">Filter by month and district.</p>
+      </div>
+      <div class="explorer-controls">
+        <label class="field-inline">
+          <span class="field-inline__label">Month</span>
+          <select id="explorer-month" class="control-select" aria-label="Month filter">
+            <option value="all">All months</option>
+            <option value="jan">January</option>
+            <option value="feb">February</option>
+            <option value="mar">March</option>
+            <option value="apr">April</option>
+            <option value="may">May</option>
+            <option value="jun">June</option>
+            <option value="jul">July</option>
+            <option value="aug">August</option>
+            <option value="sep">September</option>
+            <option value="oct">October</option>
+            <option value="nov">November</option>
+            <option value="dec">December</option>
+          </select>
+        </label>
+        <label class="field-inline">
+          <span class="field-inline__label">District</span>
+          <select id="explorer-district" class="control-select" aria-label="District filter"></select>
+        </label>
+      </div>
+      <div class="explorer-grid">
+        <div class="surface-subsection">
+          <h3 class="subsection-title">Local dishes</h3>
+          <div id="cuisine-grid" class="cards-grid"></div>
+        </div>
+        <div class="surface-subsection">
+          <h3 class="subsection-title">Events</h3>
+          <div id="events-grid" class="cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="transport-safety" class="section reveal" aria-labelledby="transport-title">
+      <div class="section-head">
+        <h2 id="transport-title" class="section-title">Transport &amp; safety</h2>
+        <p class="section-subtitle">Mountain roads reward patience and preparation.</p>
+      </div>
+      <div id="transport-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="social" class="section reveal" aria-labelledby="social-title">
+      <div class="section-head">
+        <h2 id="social-title" class="section-title">Share &amp; reviews</h2>
+        <p class="section-subtitle">Send the link home; leave a line for the next traveler.</p>
+      </div>
+      <div class="social-grid">
+        <div class="panel-block share-card">
+          <h3 class="subsection-title">Share</h3>
+          <div class="share-row" role="group" aria-label="Share">
+            <button type="button" class="btn btn-secondary btn-small" id="share-facebook">Facebook</button>
+            <button type="button" class="btn btn-secondary btn-small" id="share-whatsapp">WhatsApp</button>
+            <button type="button" class="btn btn-secondary btn-small" id="share-twitter">Twitter</button>
+            <button type="button" class="btn btn-secondary btn-small" id="share-copy">Copy link</button>
+          </div>
+        </div>
+        <div class="panel-block review-card">
+          <h3 class="subsection-title">Reviews</h3>
+          <div id="review-form" class="review-form">
+            <label class="field-inline">
+              <span class="field-inline__label">Name</span>
+              <input id="review-name" class="control-input" type="text" placeholder="Your name" autocomplete="name">
+            </label>
+            <label class="field-inline field-inline--grow">
+              <span class="field-inline__label">Note</span>
+              <textarea id="review-text" class="control-input" rows="3" placeholder="What did the mountains teach you?"></textarea>
+            </label>
+            <div class="review-actions">
+              <button type="button" class="btn btn-primary" id="btn-submit-review">Submit</button>
+              <button type="button" class="btn btn-secondary" id="btn-clear-reviews">Clear</button>
+            </div>
+          </div>
+          <div id="reviews-list" class="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

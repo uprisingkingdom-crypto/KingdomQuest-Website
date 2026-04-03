@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="KingdomQuest Lodging — immersive stays across all 10 districts of Lesotho." />
+  <title>KingdomQuest Lodging — Lesotho</title>
+  <link rel="stylesheet" href="lodging.css" />
+</head>
+<body data-theme="day">
+  <section id="hero" class="hero-section" aria-label="Welcome to Lesotho">
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-backdrop__image"></div>
+      <div class="ambient-backdrop__veil"></div>
+    </div>
+
+    <div class="app-shell">
+      <header class="hero-bar">
+        <div class="hero-text">
+          <p class="hero-explore">Explore</p>
+          <h1 class="hero-title"><span class="hero-title__script">Kingdom</span> Lesotho</h1>
+          <p class="tagline" id="hero-subtitle">Mountains cradle the sky; blankets ripple with song; your footsteps become a legend.</p>
+        </div>
+
+        <div class="hero-details glass-card" id="hero-details">
+          <p class="hero-details__kicker" id="hero-kicker">Destinations</p>
+          <h2 class="hero-details__title" id="hero-detail-title">Peaks &amp; Passes</h2>
+          <p class="hero-details__desc" id="hero-detail-desc">
+            Follow ridgelines like verses across the sky—highland routes that reward the patient and the brave.
+          </p>
+          <div class="hero-details__actions">
+            <a class="btn btn-primary" id="hero-explore-more" href="#filter-slider">Explore more</a>
+            <button type="button" class="btn btn-secondary" id="hero-pause" aria-pressed="false">Pause rotation</button>
+          </div>
+          <div class="hero-thumbs" id="hero-thumbs" role="tablist" aria-label="Featured themes"></div>
+        </div>
+
+        <div class="hero-ambient" aria-hidden="true">
+          <div class="hero-bg" id="hero-bg">
+            <div class="hero-bg__slide is-active" data-key="destinations" data-title="Peaks &amp; Passes" data-desc="Follow ridgelines like verses across the sky—highland routes that reward the patient and the brave." data-target="#filter-slider" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="cuisine" data-title="Smoke &amp; Spice" data-desc="Pap-ya-maize, moroho greens, and roadside warmth—taste the kingdom's heartbeat." data-target="#cuisine-events" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="transport" data-title="Roads as Stories" data-desc="Drive the switchbacks with confidence—measure distance, respect weather, plan buffers." data-target="#transport-safety" style="background-image:url('https://images.unsplash.com/photo-1551524160-4a36e4d077ef?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="lodging" data-title="Warm Hearths" data-desc="Frosted windows, quiet comfort, and highland sleep—choose your base, then climb into silence." data-target="#map" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&amp;q=85');"></div>
+            <div class="hero-bg__slide" data-key="events" data-title="Lantern Festivals" data-desc="Festivals that glow like lanterns—layer your dates with music, art, and community." data-target="#cuisine-events" style="background-image:url('https://images.unsplash.com/photo-1513475382583-d06e58bcb0e0?w=1920&amp;q=85');"></div>
+          </div>
+          <div class="hero-cloud hero-cloud--1"></div>
+          <div class="hero-cloud hero-cloud--2"></div>
+          <div class="hero-cloud hero-cloud--3"></div>
+          <div class="birds-layer">
+            <svg class="bird bird--1" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8 38 C24 18, 40 18, 52 38 C64 58, 84 58, 110 38" fill="none" stroke="rgba(245,245,255,0.65)" stroke-width="3" stroke-linecap="round"/><path d="M58 38 C64 26, 78 26, 86 38 C78 48, 64 48, 58 38" fill="none" stroke="rgba(245,245,255,0.32)" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="bird bird--2" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 42 C26 26, 42 26, 56 42 C68 56, 84 56, 112 42" fill="none" stroke="rgba(245,245,255,0.6)" stroke-width="3" stroke-linecap="round"/><path d="M60 42 C66 32, 78 32, 86 42 C78 50, 66 50, 60 42" fill="none" stroke="rgba(245,245,255,0.28)" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="bird bird--3" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6 34 C22 16, 40 16, 52 34 C64 52, 86 52, 114 34" fill="none" stroke="rgba(245,245,255,0.55)" stroke-width="3" stroke-linecap="round"/><path d="M52 34 C58 22, 76 22, 84 34 C76 44, 58 44, 52 34" fill="none" stroke="rgba(245,245,255,0.26)" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <label class="sr-only" for="lang-select">Language</label>
+          <select id="lang-select" class="control-select" aria-label="Interface language">
+            <option value="en">English</option>
+            <option value="st">Sesotho</option>
+            <option value="fr">French</option>
+          </select>
+          <button type="button" id="toggle-dark" class="btn btn-secondary btn-small" aria-pressed="false">Theme</button>
+          <button type="button" id="font-dec" class="btn btn-secondary btn-small" aria-label="Decrease font size">A−</button>
+          <button type="button" id="font-inc" class="btn btn-secondary btn-small" aria-label="Increase font size">A+</button>
+          <button type="button" id="toggle-left-panel" class="btn btn-ghost mobile-only" aria-expanded="false" data-i18n="togglePanel">Planner</button>
+        </div>
+      </header>
+    </div>
+  </section>
+  <!-- Floating ambient controls -->
+  <div class="floating-ambient" aria-label="Ambient controls">
+    <button type="button" class="fab-btn" id="fabTheme" title="Day / Night mode" aria-pressed="false">
+      <span class="fab-icon" id="fabThemeIcon">☀️</span>
+    </button>
+    <button type="button" class="fab-btn" id="fabCompanion" title="Travel companion" aria-pressed="false">
+      <span class="fab-icon">✨</span>
+    </button>
+  </div>
+
+  <!-- AI Companion drawer -->
+  <aside class="companion-drawer" id="companionDrawer" aria-hidden="true" aria-labelledby="companionTitle">
+    <div class="companion-head glass">
+      <h2 id="companionTitle" data-i18n="companion_title">Travel Companion</h2>
+      <button type="button" class="icon-btn" id="companionClose" aria-label="Close companion panel">×</button>
+    </div>
+    <div class="companion-body">
+      <div class="field glass-inset">
+        <label for="langSelect" data-i18n="label_language">Language</label>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="st">Sesotho (sample)</option>
+          <option value="zu">isiZulu (sample)</option>
+        </select>
+      </div>
+      <div class="field glass-inset">
+        <label for="toneSelect" data-i18n="label_tone">Tone</label>
+        <select id="toneSelect">
+          <option value="poetic" data-i18n="tone_poetic">Poetic</option>
+          <option value="casual" data-i18n="tone_casual">Casual</option>
+          <option value="formal" data-i18n="tone_formal">Formal</option>
+        </select>
+      </div>
+      <div class="field glass-inset">
+        <label for="moodSelect" data-i18n="label_mood">Mood today</label>
+        <select id="moodSelect">
+          <option value="calm">Calm &amp; restorative</option>
+          <option value="adventure">Adventure &amp; peaks</option>
+          <option value="celebrate">Celebrate &amp; luxury</option>
+          <option value="budget">Budget &amp; authentic</option>
+        </select>
+      </div>
+      <div class="field glass-inset">
+        <label for="budgetCompanion" data-i18n="label_budget_night">Budget per night (LSL)</label>
+        <input type="number" id="budgetCompanion" class="input" min="500" step="50" value="2500" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="companionSuggestBtn" data-i18n="btn_get_suggestions">Get suggestions</button>
+      <div class="msg glass-inset" id="companionOutput" data-i18n="companion_hint">
+        Tell me your mood and budget — I will whisper three ridges worth visiting.
+      </div>
+      <div class="helper" id="companionMemoryLabel" data-i18n="companion_memory">Recently viewed lodges appear here.</div>
+      <ul class="memory-list" id="memoryList"></ul>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="companionBackdrop" hidden></div>
+
+  <header class="site-header glass-header">
+    <div class="container topbar">
+      <a class="brand" href="#" id="brandHome" aria-label="KingdomQuest home">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>KingdomQuest</h1>
+          <span class="sub" data-i18n="brand_sub">Lodging Across Lesotho</span>
+        </div>
+      </a>
+
+      <div class="live-strip glass-pill" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="liveFeelText">Mountain winds updating availability…</span>
+      </div>
+
+      <div class="nav-actions">
+        <div class="pill glass-pill" id="sessionPill">
+          <span data-i18n="signed_in_as">Signed in as</span>
+          <strong id="sessionUserLabel">Guest</strong>
+        </div>
+        <button class="btn btn-danger hidden" id="signOutBtn" type="button" data-i18n="sign_out">Sign out</button>
+        <button class="btn btn-accent" id="signInBtn" type="button" data-i18n="sign_in">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1) Hero / Arrival — parallax + personality + sound + CTA -->
+    <section class="hero-arrival" id="heroArrival" aria-label="Arrival hero">
+      <div class="parallax-stack">
+        <div class="parallax-layer layer-back" data-speed="0.15">
+          <img src="images/bg-layer-1.png" alt="" width="1920" height="1080" decoding="async" />
+        </div>
+        <div class="parallax-layer layer-mid" data-speed="0.35">
+          <img src="images/bg-layer-2.png" alt="" width="1920" height="1080" decoding="async" />
+        </div>
+        <div class="parallax-layer layer-photo" data-speed="0.5">
+          <img
+            src="images/hero-mountains.jpg"
+            alt="Lesotho highlands at dawn — mountains and lodge country below the ridgeline"
+            width="1920"
+            height="1080"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy-block glass-hero">
+          <p class="kicker" data-i18n="hero_kicker">Arrival</p>
+          <h2 class="display" id="heroHeadline" data-i18n="hero_line">
+            Wake where the mountains breathe, your adventure begins here…
+          </h2>
+          <p class="lede" data-i18n="hero_lede">
+            Choose a stay personality, follow the map’s thread to Maseru, and book a lodge that fits your rhythm.
+          </p>
+
+          <div class="personality-row" role="group" aria-label="Stay personality">
+            <button type="button" class="persona-btn" data-persona="peace" data-i18n="persona_peace">🧘 Peace &amp; Mountains</button>
+            <button type="button" class="persona-btn" data-persona="luxury" data-i18n="persona_luxury">🔥 Luxury &amp; Views</button>
+            <button type="button" class="persona-btn" data-persona="budget" data-i18n="persona_budget">🎒 Budget Adventure</button>
+            <button type="button" class="persona-btn" data-persona="village" data-i18n="persona_village">🏡 Local Village Vibes</button>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="exploreStaysBtn" data-i18n="cta_explore">Explore Stays</button>
+            <label class="sound-toggle glass-pill">
+              <input type="checkbox" id="ambientCheckbox" />
+              <span data-i18n="ambient_label">Ambient: wind · birds · hearth</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) Interactive map + district selector -->
+    <section class="section map-section" id="mapSection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="map_title">Kingdom Map — Districts &amp; Routes</h2>
+          <p class="section-sub" data-i18n="map_sub">
+            All ten districts of Lesotho are woven below. Tap a district; follow glowing routes toward Maseru; open any lodge.
+          </p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-frame glass" id="mapFrame">
+            <img class="map-image" src="images/lesotho-map.png" alt="Lesotho districts map" />
+            <svg class="map-routes" id="mapRoutes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="map-pins" id="mapPins" role="list"></div>
+          </div>
+
+          <div class="map-side glass">
+            <h3 class="block-title" data-i18n="district_lodges_title">Lodges in selected district</h3>
+            <p class="muted" id="districtPickLabel" data-i18n="pick_district">Select a district on the map.</p>
+            <ul class="district-lodge-list" id="districtLodgeList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Story grids -->
+    <section class="section grids-section" id="gridsSection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="grids_title">Curated lodge stories</h2>
+          <p class="section-sub" data-i18n="grids_sub">Glass cards, parallax depth, and instant detail views.</p>
+        </div>
+
+        <div class="curated-tabs glass-inset" role="tablist" aria-label="Curated lodge lists">
+          <button type="button" class="curated-tab is-active" role="tab" aria-selected="true" data-curated="topDest" data-i18n="grid_top_dest">Top Destinations</button>
+          <button type="button" class="curated-tab" role="tab" aria-selected="false" data-curated="mostReviewed" data-i18n="grid_most_reviewed">Most Reviewed</button>
+          <button type="button" class="curated-tab" role="tab" aria-selected="false" data-curated="topPicks" data-i18n="grid_top_picks">Top Picks</button>
+          <button type="button" class="curated-tab" role="tab" aria-selected="false" data-curated="mostBooked" data-i18n="grid_most_booked">Most Booked</button>
+        </div>
+        <p class="muted curated-tab-hint" id="curatedTabHint" data-i18n="grids_tab_hint">Switch tabs — same glass cards, less scroll fatigue.</p>
+        <div class="story-grid-block" data-parallax-block>
+          <div class="story-grid" id="storyGridCurated"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Filters + main results -->
+    <section class="section">
+      <div class="container panel glass" id="filtersPanel">
+        <div class="filters-head">
+          <div>
+            <h3 class="filters-title" data-i18n="filters_title">Refine your kingdom</h3>
+            <p class="filters-sub" data-i18n="filters_sub">
+              Districts, price, guests, room types, amenities — sorting mirrors how travelers actually decide.
+            </p>
+          </div>
+          <div class="row-inline">
+            <button type="button" class="btn" id="surpriseMeBtn" data-i18n="surprise_me">Surprise me ✦</button>
+            <button type="button" class="btn btn-accent" id="shareStayBtn" data-i18n="share_link">Copy stay link</button>
+          </div>
+        </div>
+
+        <div class="filters-grid">
+          <div class="field glass-inset">
+            <label for="searchInput" data-i18n="label_search">Search</label>
+            <input id="searchInput" class="input" type="search" placeholder="Mountain, spa, village…" autocomplete="off" />
+          </div>
+          <div class="field glass-inset">
+            <label for="districtFilter" data-i18n="label_district">District</label>
+            <select id="districtFilter"></select>
+          </div>
+          <div class="field glass-inset">
+            <label data-i18n="label_price">Price per night (LSL)</label>
+            <div class="row-inline">
+              <input id="minPrice" class="input" type="number" min="0" step="50" value="600" />
+              <span class="muted">→</span>
+              <input id="maxPrice" class="input" type="number" min="0" step="50" value="12000" />
+            </div>
+          </div>
+          <div class="field glass-inset">
+            <label for="guestsFilter" data-i18n="label_guests">Guests</label>
+            <select id="guestsFilter"></select>
+          </div>
+          <div class="field glass-inset">
+            <label for="roomTypeFilter" data-i18n="label_room_type">Room type</label>
+            <select id="roomTypeFilter"></select>
+          </div>
+          <div class="field glass-inset">
+            <label for="sortFilter" data-i18n="label_sort">Sort</label>
+            <select id="sortFilter">
+              <option value="topRated" data-i18n="sort_top_rated">Top Rated</option>
+              <option value="mostReviewed" data-i18n="sort_most_reviewed">Most Reviewed</option>
+              <option value="mostBooked" data-i18n="sort_most_booked">Most Booked</option>
+              <option value="priceAsc" data-i18n="sort_price_low">Price: low to high</option>
+            </select>
+          </div>
+          <div class="field glass-inset full-span">
+            <label data-i18n="label_amenities">Amenities</label>
+            <div class="amenities" id="amenitiesFilter"></div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <div class="muted" id="filtersSummary"></div>
+          <div class="row-inline">
+            <button type="button" class="btn" id="clearFiltersBtn" data-i18n="clear_filters">Clear filters</button>
+            <button type="button" class="btn btn-primary" id="scrollResultsBtn" data-i18n="jump_results">Jump to results</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container results-head">
+      <div class="left">
+        <div class="count" id="resultsCountLabel"></div>
+        <div class="hint" data-i18n="results_hint">Every card opens the full lodge journey.</div>
+      </div>
+      <div class="pill glass-pill" id="trendingPill"><span data-i18n="trending">Trending</span>: <strong id="trendingName">—</strong></div>
+    </section>
+
+    <div class="container">
+      <div class="grid-anim grid-anim--ready" id="hotelGridAnim">
+        <div class="grid" id="hotelGrid" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer glass-header">
+    <div class="container footer-note">
+      <p data-i18n="footer_note">KingdomQuest sample experience — authentication, bookings, and routes are simulated for immersive testing.</p>
+      <p class="egg-hint muted" data-i18n="egg_hint">Easter egg: triple-click the logo, or press Shift+K Q.</p>
+    </div>
+  </footer>
+
+  <!-- Lodge detail — full-screen cinematic scroll -->
+  <div class="lodge-detail" id="lodgeDetail" role="dialog" aria-modal="true" aria-labelledby="lodgeDetailTitle">
+    <button type="button" class="lodge-close" id="lodgeCloseBtn" aria-label="Close lodge details">
+      <span class="lodge-close-x" aria-hidden="true">×</span>
+      <span class="lodge-close-label">Close</span>
+    </button>
+    <div class="lodge-scroll">
+      <!-- Scroll story sections: exterior → interior → rooms → sunset → night -->
+      <section class="lodge-scene scene-exterior parallax-scene" data-scene="exterior">
+        <div class="scene-media" id="sceneExteriorImg"></div>
+        <div class="scene-caption scene-caption--hero glass">
+          <p class="kicker scene-kicker" data-i18n="scene_arrival">Arrival — exterior</p>
+          <h2 id="lodgeDetailTitle" class="lodge-title-display">Lodge</h2>
+          <p id="lodgeDetailTagline" class="lodge-tagline"></p>
+          <div class="lodge-hero-meta" id="lodgeHeroMeta" aria-label="Quick facts"></div>
+        </div>
+      </section>
+      <section class="lodge-scene scene-interior parallax-scene" data-scene="interior">
+        <div class="scene-media" id="sceneInteriorImg"></div>
+        <div class="scene-caption glass">
+          <p class="kicker scene-kicker" data-i18n="scene_interior">Interior warmth</p>
+          <p id="lodgeInteriorCopy" class="long-copy"></p>
+        </div>
+      </section>
+      <section class="lodge-scene scene-rooms parallax-scene" data-scene="rooms">
+        <div class="scene-media" id="sceneRoomsImg"></div>
+        <div class="scene-caption glass">
+          <p class="kicker scene-kicker" data-i18n="scene_rooms">Rooms &amp; light</p>
+          <div id="lodgeRoomsSummary" class="long-copy lodge-rooms-chips"></div>
+        </div>
+      </section>
+      <section class="lodge-scene scene-sunset parallax-scene" data-scene="sunset">
+        <div class="scene-media" id="sceneSunsetImg"></div>
+        <div class="scene-caption glass">
+          <p class="kicker scene-kicker" data-i18n="scene_sunset">Sunset ridge</p>
+          <p id="lodgeSunsetCopy" class="long-copy"></p>
+        </div>
+      </section>
+      <section class="lodge-scene scene-night parallax-scene" data-scene="night">
+        <div class="scene-media" id="sceneNightImg"></div>
+        <div class="scene-caption glass">
+          <p class="kicker scene-kicker" data-i18n="scene_night">Night cinema</p>
+          <p id="lodgeNightCopy" class="long-copy"></p>
+        </div>
+      </section>
+
+      <!-- Detail panels -->
+      <div class="lodge-panels-wrap">
+        <div class="lodge-panels container">
+          <div class="panel-grid">
+          <article class="glass panel">
+            <h3 data-i18n="overview_title">Overview</h3>
+            <p id="lodgeOverview"></p>
+            <p class="helper" data-i18n="overview_photo_note">Photos unfold in the cinematic scroll above — no duplicate gallery here.</p>
+          </article>
+          <article class="glass panel">
+            <h3 data-i18n="amenities_title">Amenities</h3>
+            <div id="lodgeAmenities" class="chips"></div>
+            <h3 class="mt" data-i18n="activities_title">Nearby activities</h3>
+            <ul id="lodgeActivities" class="panel-list"></ul>
+          </article>
+          <article class="glass panel">
+            <h3 data-i18n="culture_title">Local culture</h3>
+            <p id="lodgeCulture"></p>
+            <h3 class="mt" data-i18n="reviews_title">Reviews</h3>
+            <div id="lodgeReviews" class="lodge-reviews-stack"></div>
+          </article>
+          <article class="glass panel">
+            <h3 data-i18n="pack_title">Pack for your stay</h3>
+            <ul id="lodgePackList" class="panel-list"></ul>
+          </article>
+          </div>
+
+          <!-- Smart booking / build your stay -->
+          <article class="glass panel booking-panel" id="bookingPanel">
+          <h3 data-i18n="build_stay_title">Build your stay</h3>
+          <p class="muted" data-i18n="build_stay_sub">Packages, transparent breakdown, live estimate — link refreshes as you customize.</p>
+
+          <form id="availabilityForm" class="booking-form">
+            <div class="inline-2">
+              <div class="field glass-inset">
+                <label for="availCheckIn" data-i18n="check_in">Check-in</label>
+                <input id="availCheckIn" class="input" type="date" required />
+              </div>
+              <div class="field glass-inset">
+                <label for="availCheckOut" data-i18n="check_out">Check-out</label>
+                <input id="availCheckOut" class="input" type="date" required />
+              </div>
+            </div>
+            <div class="inline-3">
+              <div class="field glass-inset">
+                <label for="availRoomType" data-i18n="room_bed_type">Room / bed type</label>
+                <select id="availRoomType" required></select>
+              </div>
+              <div class="field glass-inset">
+                <label for="availGuests" data-i18n="guests">Guests</label>
+                <select id="availGuests" required></select>
+              </div>
+              <div class="field glass-inset">
+                <label data-i18n="addons_title">Add-ons</label>
+                <label class="check-line"><input type="checkbox" id="pkgMeals" /> <span data-i18n="pkg_meals">Half-board meals</span></label>
+                <label class="check-line"><input type="checkbox" id="pkgActivities" /> <span data-i18n="pkg_activities">Guided ridge walk</span></label>
+                <label class="check-line"><input type="checkbox" id="pkgTransport" /> <span data-i18n="pkg_transport">Shuttle from Maseru</span></label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="check_availability">Check availability &amp; price</button>
+            <div class="msg" id="availabilityMsg"></div>
+          </form>
+
+          <div id="costBreakdown" class="cost-breakdown glass-inset hidden">
+            <h4 data-i18n="cost_title">Transparent estimate</h4>
+            <dl class="cost-lines" id="costLines"></dl>
+            <div class="cost-total"><span data-i18n="total">Total</span>: <strong id="costTotal">—</strong></div>
+            <div class="helper" id="availPulse" data-i18n="live_avail">Live availability pulse updates as dates shift.</div>
+          </div>
+
+          <div id="bookingGate" class="hidden">
+            <div class="row-inline spread">
+              <div>
+                <h4 data-i18n="booking_access">Booking access</h4>
+                <p class="helper" id="bookingGateHelper"></p>
+              </div>
+              <button type="button" class="btn btn-accent" id="continueToBookingBtn" data-i18n="continue_booking">Continue to booking</button>
+            </div>
+            <div id="bookingFormWrap" class="hidden">
+              <h4 data-i18n="booking_form_title">Booking form</h4>
+              <form id="bookingForm" class="booking-form">
+                <div class="inline-2">
+                  <div class="field glass-inset">
+                    <label for="bookName" data-i18n="name">Name</label>
+                    <input id="bookName" class="input" type="text" required />
+                  </div>
+                  <div class="field glass-inset">
+                    <label for="bookEmail" data-i18n="email">Email</label>
+                    <input id="bookEmail" class="input" type="email" required />
+                  </div>
+                </div>
+                <div class="field glass-inset">
+                  <label for="bookPhone" data-i18n="phone">Phone</label>
+                  <input id="bookPhone" class="input" type="tel" required />
+                </div>
+                <div class="inline-2">
+                  <div class="field glass-inset">
+                    <label for="bookCheckIn" data-i18n="check_in">Check-in</label>
+                    <input id="bookCheckIn" class="input" type="date" required />
+                  </div>
+                  <div class="field glass-inset">
+                    <label for="bookCheckOut" data-i18n="check_out">Check-out</label>
+                    <input id="bookCheckOut" class="input" type="date" required />
+                  </div>
+                </div>
+                <div class="inline-2">
+                  <div class="field glass-inset">
+                    <label for="bookRoomType" data-i18n="room_bed_type">Room / bed type</label>
+                    <select id="bookRoomType" required></select>
+                  </div>
+                  <div class="field glass-inset">
+                    <label for="bookGuests" data-i18n="guests">Guests</label>
+                    <select id="bookGuests" required></select>
+                  </div>
+                </div>
+                <div class="field glass-inset">
+                  <label data-i18n="addons_locked">Add-ons (from planner)</label>
+                  <div id="bookingAddonsEcho" class="muted"></div>
+                </div>
+                <div class="field glass-inset">
+                  <label for="bookRequests" data-i18n="special_requests">Special requests</label>
+                  <textarea id="bookRequests" rows="3"></textarea>
+                </div>
+                <div class="msg" id="bookingMsg"></div>
+                <div class="row-inline">
+                  <button type="submit" class="btn btn-primary" data-i18n="confirm_booking">Confirm booking</button>
+                  <button type="button" class="btn" id="editAvailabilityBtn" data-i18n="edit_availability">Edit availability</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth modal -->
+  <div class="overlay" id="authOverlay" aria-hidden="true"></div>
+  <div class="modal glass-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-head glass">
+      <div class="title">
+        <h2 id="authModalTitle" data-i18n="auth_title">Sign in to continue</h2>
+        <p class="sub" data-i18n="auth_subtitle">Your mountains are patient; your seat is saved.</p>
+      </div>
+      <button type="button" class="icon-btn" id="authCloseBtn" aria-label="Close authentication">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="tab is-active" id="tabLogin" data-i18n="tab_login">Login</button>
+        <button type="button" class="tab" id="tabSignup" data-i18n="tab_signup">Sign up</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+      <form id="authForm">
+        <input type="hidden" id="authMode" value="login" />
+        <div class="inline-2">
+          <div class="field glass-inset hidden" id="authNameField">
+            <label for="authName" data-i18n="auth_name">Name (signup)</label>
+            <input id="authName" class="input" type="text" />
+          </div>
+          <div class="field glass-inset">
+            <label for="authEmail" data-i18n="email">Email</label>
+            <input id="authEmail" class="input" type="email" required />
+          </div>
+        </div>
+        <div class="field glass-inset">
+          <label for="authPassword" data-i18n="auth_password">Password</label>
+          <input id="authPassword" class="input" type="password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn" data-i18n="tab_login">Login</button>
+        <p class="helper" id="authModeHelper"></p>
+        <div class="row-inline">
+          <button type="button" class="btn" id="authDemoFillBtn" data-i18n="demo_fill">Autofill demo account</button>
+          <button type="button" class="btn" id="authContinueAsGuestBtn" data-i18n="stay_browsing">Stay browsing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Secret traveler modal (easter egg) -->
+  <div class="overlay" id="secretOverlay" aria-hidden="true"></div>
+  <div class="modal glass-modal" id="secretModal" role="dialog" aria-modal="true">
+    <div class="modal-head glass">
+      <h2 data-i18n="secret_title">Secret ridge unlocked</h2>
+      <button type="button" class="icon-btn" id="secretClose">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="secretBody" data-i18n="secret_body">A hidden lodge reveals itself when the wind answers in threes…</p>
+      <button type="button" class="btn btn-accent btn-block" id="openSecretLodge" data-i18n="visit_secret_lodge">Visit hidden lodge</button>
+    </div>
+  </div>
+
+  <script src="lodging.js"></script>
+</body>
+</html>

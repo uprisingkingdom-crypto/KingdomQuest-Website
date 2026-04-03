@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KingdomQuest | Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="events.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-9g8ZtL1pS9rHnCA0nVddOZXS6jttuPAHyBs+K6TfGsDz3jHK5vVsQt1zArhcXd1LSeX776BFqe7f/9Z8UGtZvw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body class="events-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <section class="hero-immersive" id="heroImmersive" aria-label="Welcome">
+    <div class="hero-immersive__wordmark hero-immersive__parallax" data-parallax="0.12">
+      <div class="hero-wordmark__brand">
+        <img src="Images/White logo.png" alt="" class="hero-immersive__logo" width="120" height="auto" />
+        <span class="hero-immersive__brand">KingdomQuest Events</span>
+      </div>
+      <div class="hero-auth" role="group" aria-label="Account">
+        <button type="button" id="heroAuthBtn" class="btn btn--hero-auth btn--glow">
+          <span class="btn--hero-auth__ico" aria-hidden="true">◈</span>
+          <span id="heroAuthLabel">Sign in</span>
+        </button>
+        <div id="heroUserChip" class="hero-user-chip" hidden>
+          <span class="hero-user-chip__dot" aria-hidden="true"></span>
+          <span id="heroUserName" class="hero-user-chip__name"></span>
+          <button type="button" id="heroSignOutBtn" class="btn btn--hero-signout">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vertical glass controls — top right of hero (does not cover main copy) -->
+    <div class="hero-a11y glass-rail hero-immersive__parallax" data-parallax="0.06" role="group" aria-label="Display options">
+      <span class="hero-a11y__label">View</span>
+      <button id="contrastToggleBtn" class="hero-a11y__btn glass-pill glass-pill--lavender" type="button" title="High contrast">
+        <span class="hero-a11y__ico" aria-hidden="true">◐</span>
+        <span class="hero-a11y__txt">Contrast</span>
+      </button>
+      <button id="fontSizeToggleBtn" class="hero-a11y__btn glass-pill glass-pill--mint" type="button" title="Larger text">
+        <span class="hero-a11y__ico" aria-hidden="true">A+</span>
+        <span class="hero-a11y__txt">Zoom</span>
+      </button>
+      <button id="themeToggleBtn" class="hero-a11y__btn glass-pill glass-pill--peach" type="button" title="Color mode">
+        <span class="hero-a11y__ico" aria-hidden="true">☼</span>
+        <span class="hero-a11y__txt">Mode</span>
+      </button>
+    </div>
+
+    <div class="hero-immersive__media hero-immersive__parallax" data-parallax="0.45" role="img" aria-label="Lesotho highlands"></div>
+    <div class="hero-immersive__veil hero-immersive__parallax" data-parallax="0.18"></div>
+    <div class="hero-immersive__content hero-immersive__parallax" data-parallax="0.1">
+      <p class="hero-immersive__kicker">The Mountain Kingdom</p>
+      <h1 class="hero-immersive__title">Where peaks hold silence, and every gathering becomes a hymn to the heights.</h1>
+      <p class="hero-immersive__verse">
+        From Maseru’s pulse to Mokhotlong’s wind — festivals, trails, and firelit song thread the map of Basotho life.
+        Scroll on: the calendar unfolds in chapters — next in line, this week’s rhythm, the crowds’ favourites, and the shapes of celebration.
+      </p>
+      <div class="hero-immersive__actions">
+        <a href="#upcoming-section" class="btn btn--primary">Begin with what’s next</a>
+        <span class="hero-immersive__hint">No clutter — just the kingdom, told in sections</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="main-flow">
+    <header class="flow-lede flow-lede--spotlight glass-surface flow-lede--raised" aria-labelledby="flow-lede-title">
+      <div class="flow-lede__copy">
+        <h2 id="flow-lede-title" class="flow-lede__title">A page, not a panel</h2>
+        <p class="flow-lede__text">
+          Each block below is its own scene. Tilt the neon calendar to leap to a day — the full catalogue below follows.
+          Open filters when you need them; deepen any list with “See more.”
+        </p>
+        <p id="calendarSelectionLive" class="flow-lede__calendar-status" aria-live="polite"></p>
+      </div>
+      <div class="flow-lede__calendar-shell">
+        <section class="neon-cal" aria-label="Pick a date to filter events">
+          <div class="neon-cal__ambient" aria-hidden="true">
+            <span class="neon-cal__prism neon-cal__prism--a"></span>
+            <span class="neon-cal__prism neon-cal__prism--b"></span>
+            <span class="neon-cal__prism neon-cal__prism--c"></span>
+            <span class="neon-cal__prism neon-cal__prism--d"></span>
+            <span class="neon-cal__glow-pit"></span>
+          </div>
+          <div class="neon-cal__card">
+            <div class="neon-cal__toolbar">
+              <button type="button" class="neon-cal__nav" id="calendarPrevBtn" aria-label="Previous month">‹</button>
+              <h3 class="neon-cal__month" id="calendarMonthTitle">month</h3>
+              <button type="button" class="neon-cal__nav" id="calendarNextBtn" aria-label="Next month">›</button>
+            </div>
+            <div class="neon-cal__weekdays" aria-hidden="true">
+              <span>mo</span><span>tu</span><span>we</span><span>th</span><span>fr</span><span>sa</span><span>su</span>
+            </div>
+            <div class="neon-cal__grid" id="calendarGrid" role="grid" aria-labelledby="calendarMonthTitle"></div>
+            <div class="neon-cal__footer">
+              <button type="button" class="neon-cal__clear btn btn--ghost" id="calendarClearBtn">Clear day</button>
+              <a href="#browse-all" class="neon-cal__jump">See matches ↓</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- Collapsible filters -->
+    <section class="page-section page-section--narrow" aria-labelledby="filters-heading">
+      <div class="page-section__head page-section__head--split">
+        <div>
+          <p class="page-section__eyebrow">Refine</p>
+          <h2 id="filters-heading" class="page-section__title">Search &amp; filters</h2>
+          <p class="page-section__subtitle">Hidden until you want them — they shape the full list at the bottom.</p>
+        </div>
+        <button type="button" id="filtersToggleBtn" class="btn btn--ghost btn--accent-line" aria-expanded="false" aria-controls="filtersPanel">
+          <span class="filters-toggle-text">Show filters</span>
+        </button>
+      </div>
+      <div id="filtersPanel" class="filters-panel" hidden>
+        <div class="filters-panel__grid">
+          <div class="field">
+            <label for="districtFilter">District</label>
+            <select id="districtFilter">
+              <option value="all">All districts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dateFilter">When (full list)</label>
+            <select id="dateFilter">
+              <option value="upcoming">Upcoming</option>
+              <option value="today">Today</option>
+              <option value="week">This week</option>
+              <option value="all">All dates</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eventTypeFilter">Type</label>
+            <select id="eventTypeFilter">
+              <option value="all">All types</option>
+              <option value="music">Music</option>
+              <option value="food">Food</option>
+              <option value="cultural">Cultural</option>
+              <option value="sports">Sports</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priceFilter">Price</label>
+            <select id="priceFilter">
+              <option value="all">Any</option>
+              <option value="free">Free</option>
+              <option value="budget">Budget (M0–M200)</option>
+              <option value="mid">Mid (M201–M500)</option>
+              <option value="premium">Premium (M501+)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortFilter">Sort</label>
+            <select id="sortFilter">
+              <option value="popular">Most popular</option>
+              <option value="latest">Latest</option>
+              <option value="recommended">Recommended</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Name, mood, district…" autocomplete="off" />
+          </div>
+          <div class="field field--actions">
+            <span class="field__spacer" aria-hidden="true"></span>
+            <button id="clearFiltersBtn" class="btn btn--ghost" type="button">Reset all</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming -->
+    <section class="page-section page-section--rise" id="upcoming-section" aria-labelledby="upcoming-heading">
+      <div class="page-section__head">
+        <p class="page-section__eyebrow">On the horizon</p>
+        <h2 id="upcoming-heading" class="page-section__title">Upcoming events</h2>
+        <p class="page-section__subtitle">The next gatherings opening their doors — soonest first.</p>
+      </div>
+      <div id="upcomingGrid" class="events-mosaic events-mosaic--section" aria-live="polite"></div>
+      <div class="page-section__actions">
+        <button type="button" id="upcomingSeeMoreBtn" class="btn btn--see-more" hidden>
+          See more upcoming
+        </button>
+      </div>
+    </section>
+
+    <!-- This week -->
+    <section class="page-section page-section--soft" id="this-week-section" aria-labelledby="week-heading">
+      <div class="page-section__head">
+        <p class="page-section__eyebrow">This chapter</p>
+        <h2 id="week-heading" class="page-section__title">This week</h2>
+        <p class="page-section__subtitle">Everything landing between now and Sunday’s close.</p>
+      </div>
+      <div id="weekGrid" class="events-mosaic events-mosaic--section" aria-live="polite"></div>
+      <div class="page-section__actions">
+        <button type="button" id="weekSeeMoreBtn" class="btn btn--see-more" hidden>
+          See more this week
+        </button>
+      </div>
+    </section>
+
+    <!-- Gallery: most attended (by popularity) -->
+    <section class="page-section page-section--gallery" aria-labelledby="gallery-heading">
+      <div class="page-section__head page-section__head--center">
+        <p class="page-section__eyebrow">The people’s favourites</p>
+        <h2 id="gallery-heading" class="page-section__title">Most attended — a gallery</h2>
+        <p class="page-section__subtitle">By buzz and turnout signal — tap an image to open the full story.</p>
+      </div>
+      <div id="attendanceGallery" class="gallery-masonry" aria-label="Most popular events"></div>
+    </section>
+
+    <!-- Pulse: curated + loyalty + wire (inline, not a sidebar) -->
+    <section class="page-section page-section--triptych" aria-label="For you and live updates">
+      <div class="triptych">
+        <article class="triptych__card">
+          <h3 class="triptych__title">Picked for your path</h3>
+          <ul id="recommendationsList" class="triptych__list"></ul>
+        </article>
+        <article class="triptych__card">
+          <h3 class="triptych__title">Your trail</h3>
+          <p id="loyaltyStatus" class="triptych__text"></p>
+        </article>
+        <article class="triptych__card triptych__card--feed">
+          <h3 class="triptych__title">On the wire</h3>
+          <div id="liveUpdateFeed" class="triptych__feed"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Event types -->
+    <section class="page-section" id="event-types-section" aria-labelledby="types-heading">
+      <div class="page-section__head">
+        <p class="page-section__eyebrow">Choose a shape</p>
+        <h2 id="types-heading" class="page-section__title">Ways to gather</h2>
+        <p class="page-section__subtitle">Jump to the full list filtered by mood — we scroll you there.</p>
+      </div>
+      <div class="type-explorer" role="list">
+        <button type="button" class="type-card" data-filter-type="music" style="--type-img: url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&amp;fit=crop&amp;w=900&amp;q=80');">
+          <span class="type-card__label">Music</span>
+          <span class="type-card__hint">Sound under the sky</span>
+        </button>
+        <button type="button" class="type-card" data-filter-type="food" style="--type-img: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80');">
+          <span class="type-card__label">Food</span>
+          <span class="type-card__hint">Tables in the breeze</span>
+        </button>
+        <button type="button" class="type-card" data-filter-type="cultural" style="--type-img: url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=900&amp;q=80');">
+          <span class="type-card__label">Cultural</span>
+          <span class="type-card__hint">Story, dance, craft</span>
+        </button>
+        <button type="button" class="type-card" data-filter-type="sports" style="--type-img: url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&amp;fit=crop&amp;w=900&amp;q=80');">
+          <span class="type-card__label">Sports</span>
+          <span class="type-card__hint">Highland pulse</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Full browse -->
+    <section class="page-section page-section--browse" id="browse-all" aria-labelledby="browse-heading">
+      <div class="page-section__head">
+        <p class="page-section__eyebrow">Full catalogue</p>
+        <h2 id="browse-heading" class="page-section__title">All gatherings</h2>
+        <p id="resultCount" class="page-section__subtitle page-section__subtitle--count" aria-live="polite"></p>
+      </div>
+      <div id="eventsGrid" class="events-mosaic" aria-label="Filtered events"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <p>Nothing matches those filters — open filters above and widen your search.</p>
+      </div>
+    </section>
+  </main>
+
+  <section id="eventModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Event details">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <div>
+          <h2 id="modalTitle" class="modal__title"></h2>
+          <p id="modalMeta" class="modal__meta"></p>
+        </div>
+        <button id="closeModalBtn" class="btn btn--ghost" type="button">Close</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__main">
+          <img id="modalImage" class="modal__cover" alt="" />
+          <p id="modalDescription" class="modal__prose"></p>
+
+          <div id="seatSelectionWrap" class="modal__section" hidden>
+            <h3 class="modal__section-title">Seat selection</h3>
+            <p class="modal__fineprint">Mock seat map — connect your websocket inventory when ready.</p>
+            <div id="seatMap" class="seat-map"></div>
+          </div>
+
+          <div id="pastGalleryWrap" class="modal__section" hidden>
+            <h3 class="modal__section-title">Moments from before</h3>
+            <div class="gallery">
+              <button id="galleryPrevBtn" class="btn btn--ghost" type="button" aria-label="Previous image">Prev</button>
+              <img id="galleryImage" class="gallery__image" alt="" />
+              <button id="galleryNextBtn" class="btn btn--ghost" type="button" aria-label="Next image">Next</button>
+            </div>
+          </div>
+
+          <div class="modal__extras">
+            <article class="modal__extra-card">
+              <h4 class="modal__extra-title">360 / AR preview</h4>
+              <p class="modal__fineprint">Hook your WebXR or 360 viewer for premium listings.</p>
+              <button id="arPreviewBtn" class="btn btn--ghost" type="button">Launch preview</button>
+            </article>
+            <article class="modal__extra-card">
+              <h4 class="modal__extra-title">Share</h4>
+              <p class="modal__fineprint">Native share and social SDKs land here.</p>
+              <div class="modal__row-btns">
+                <button id="shareEventBtn" class="btn btn--ghost" type="button">Share event</button>
+                <button id="sharePhotoBtn" class="btn btn--ghost" type="button">Share photo</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="modal__side">
+          <div class="modal__card modal__card--attendance" id="attendanceCard">
+            <h3 class="modal__card-title">Attendance</h3>
+            <p class="modal__fineprint modal__fineprint--tight" id="loginGateHint">Sign in from the hero to RSVP or purchase tickets.</p>
+            <div class="field">
+              <label for="attendeeFullName">Full name</label>
+              <input id="attendeeFullName" type="text" autocomplete="name" placeholder="As it appears on your ID" />
+            </div>
+            <div class="field">
+              <label for="attendeePhone">Phone</label>
+              <input id="attendeePhone" type="tel" autocomplete="tel" placeholder="+266 …" />
+            </div>
+            <div class="field">
+              <label for="attendeeEmail">Email</label>
+              <input id="attendeeEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="attendeeNotes">Notes <span class="label-optional">(optional)</span></label>
+              <textarea id="attendeeNotes" class="input-textarea" rows="2" placeholder="Dietary needs, accessibility, group name…"></textarea>
+            </div>
+            <div class="modal__row-btns">
+              <button id="rsvpFreeBtn" class="btn btn--primary" type="button">RSVP confirmed</button>
+              <button id="rsvpTentativeBtn" class="btn btn--ghost" type="button">Tentative</button>
+            </div>
+            <p class="modal__fineprint">We’ll email a reminder — paid guests receive a digital pass after checkout.</p>
+            <button id="buyTicketBtn" class="btn btn--primary btn--block btn--shine" type="button">Continue to payment</button>
+            <p id="ticketPriceLine" class="ticket-price-line" aria-live="polite"></p>
+            <div id="ticketSuccessPanel" class="ticket-success-panel" hidden>
+              <p class="ticket-success-panel__title">You’re in</p>
+              <p id="ticketSuccessDetail" class="ticket-success-panel__meta"></p>
+              <div class="ticket-success-panel__downloads">
+                <a id="downloadTicketLink" class="btn btn--ghost btn--block" download="kingdomquest-ticket.png">Download PNG</a>
+                <button type="button" id="downloadPdfTicketBtn" class="btn btn--primary btn--block">Download PDF</button>
+              </div>
+            </div>
+            <div id="ticketQr" class="ticket-qr" aria-label="Ticket QR code"></div>
+            <p id="attendanceStatus" class="status" aria-live="polite"></p>
+          </div>
+
+          <div class="modal__card">
+            <h3 class="modal__card-title">Sky &amp; cloth</h3>
+            <p id="weatherText" class="modal__prose-small"></p>
+            <p id="outfitText" class="modal__fineprint"></p>
+          </div>
+
+          <div class="modal__card">
+            <h3 class="modal__card-title">After the last note</h3>
+            <label for="ratingInput">Rate this gathering</label>
+            <input id="ratingInput" type="range" min="1" max="5" value="4" />
+            <button id="submitRatingBtn" class="btn btn--ghost btn--block" type="button">Submit rating</button>
+            <p id="nextSuggestionText" class="modal__fineprint"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign in (required for RSVP & purchases) -->
+  <section id="authModal" class="modal modal--auth" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal__panel modal__panel--auth">
+      <div class="auth-modal__glow" aria-hidden="true"></div>
+      <div class="modal__head modal__head--auth">
+        <div>
+          <p class="auth-modal__eyebrow">KingdomQuest</p>
+          <h2 id="authModalTitle" class="auth-modal__title">Enter the gates</h2>
+          <p id="authModalReason" class="auth-modal__reason">Sign in to RSVP and unlock ticket checkout.</p>
+        </div>
+        <button id="closeAuthModalBtn" class="btn btn--ghost" type="button" aria-label="Close">Close</button>
+      </div>
+      <form id="authForm" class="auth-form" autocomplete="on">
+        <div class="field">
+          <label for="authDisplayName">Full name</label>
+          <input id="authDisplayName" name="displayName" type="text" required autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" name="email" type="email" required autocomplete="username" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" name="password" type="password" required autocomplete="current-password" placeholder="Demo: any password" />
+        </div>
+        <p class="auth-form__demo">This is a front-end demo — credentials are stored only in your browser.</p>
+        <button type="submit" id="authSubmitBtn" class="btn btn--primary btn--block btn--shine">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Checkout (after form validation; paid events only) -->
+  <section id="paymentModal" class="modal modal--payment" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal__panel modal__panel--payment">
+      <div class="payment-modal__ambient" aria-hidden="true">
+        <span class="payment-modal__orb payment-modal__orb--a"></span>
+        <span class="payment-modal__orb payment-modal__orb--b"></span>
+      </div>
+      <div class="modal__head">
+        <div>
+          <h2 id="paymentModalTitle" class="payment-modal__title">Secure checkout</h2>
+          <p class="payment-modal__subtitle">Encrypted demo — no real card data leaves your device.</p>
+        </div>
+        <button id="closePaymentModalBtn" class="btn btn--ghost" type="button">Cancel</button>
+      </div>
+      <div id="paymentSummary" class="payment-summary glass-surface--inner"></div>
+      <form id="paymentForm" class="payment-form">
+        <div class="field">
+          <label for="payCardName">Name on card</label>
+          <input id="payCardName" type="text" autocomplete="cc-name" required placeholder="M. Khumalo" />
+        </div>
+        <div class="payment-form__row">
+          <div class="field field--grow">
+            <label for="payCardNumber">Card number</label>
+            <input id="payCardNumber" type="text" inputmode="numeric" autocomplete="cc-number" required placeholder="4242 4242 4242 4242" maxlength="19" />
+          </div>
+          <div class="field field--narrow">
+            <label for="payCardExpiry">Expiry</label>
+            <input id="payCardExpiry" type="text" autocomplete="cc-exp" required placeholder="MM/YY" maxlength="5" />
+          </div>
+          <div class="field field--narrow">
+            <label for="payCardCvc">CVC</label>
+            <input id="payCardCvc" type="text" inputmode="numeric" autocomplete="cc-csc" required placeholder="123" maxlength="4" />
+          </div>
+        </div>
+        <button type="submit" id="paySubmitBtn" class="btn btn--primary btn--block btn--shine">
+          <span id="paySubmitLabel">Pay</span>
+        </button>
+        <p id="paymentStatus" class="payment-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <template id="eventCardTemplate">
+    <article class="event-tile">
+      <div class="event-tile__visual">
+        <img class="event-image" alt="" />
+      </div>
+      <div class="event-tile__body">
+        <h3 class="event-title"></h3>
+        <p class="event-description"></p>
+        <p class="event-datetime muted"></p>
+        <div class="meta-tags"></div>
+        <div class="event-tile__actions">
+          <button class="btn btn--primary card-rsvp-btn" type="button">RSVP</button>
+          <button class="btn btn--ghost card-ticket-btn" type="button">Buy ticket</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="events.js"></script>
+</body>
+</html>

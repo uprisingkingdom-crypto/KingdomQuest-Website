@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>KingdomQuest | Discover Lesotho — Glass Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="calendar.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">
+            <span class="brand__spark"></span>
+            <span class="brand__spark brand__spark--b"></span>
+          </div>
+          <div class="brand__text">
+            <div class="brand__title">KingdomQuest</div>
+            <div class="brand__subtitle">Discover Lesotho</div>
+          </div>
+        </div>
+        <div class="hero__meta">
+          <div class="hero__headline">Premium Glass Calendar</div>
+          <div class="hero__subhead">AI-ready selection, events, itinerary hooks, and poetic i18n.</div>
+        </div>
+      </header>
+
+      <section class="layout">
+        <div class="calendarShell">
+          <div class="calendarParticles" aria-hidden="true"></div>
+          <div id="kq-calendar" class="calendarHost"></div>
+        </div>
+
+        <aside class="sidePanel" aria-live="polite">
+          <div class="sidePanel__card glass">
+            <div class="sidePanel__title">Selection</div>
+            <div class="sidePanel__body">
+              <div class="pillRow" role="group" aria-label="Selection mode">
+                <button class="pill" data-mode="single" type="button">Single</button>
+                <button class="pill" data-mode="multi" type="button">Multi</button>
+                <button class="pill" data-mode="range" type="button">Range</button>
+              </div>
+
+              <div class="pillRow" role="group" aria-label="Theme">
+                <button class="pill" data-theme="auto" type="button">Auto</button>
+                <button class="pill" data-theme="light" type="button">Light</button>
+                <button class="pill" data-theme="dark" type="button">Dark</button>
+              </div>
+
+              <div class="pillRow" role="group" aria-label="Language">
+                <button class="pill" data-lang="en" type="button">English</button>
+                <button class="pill" data-lang="st" type="button">Sesotho</button>
+                <button class="pill" data-lang="fr" type="button">Français</button>
+              </div>
+
+              <div class="miniNote">
+                Tip: Use arrow keys to move focus. Press Enter/Space to select. PageUp/Down changes month, Shift+PageUp/Down changes year.
+              </div>
+            </div>
+          </div>
+
+          <div class="sidePanel__card glass">
+            <div class="sidePanel__title">AI Suggestions (placeholder)</div>
+            <div id="kq-ai" class="sidePanel__body sidePanel__ai">
+              <div class="skeleton">
+                <div class="skeleton__line w-70"></div>
+                <div class="skeleton__line w-90"></div>
+                <div class="skeleton__line w-80"></div>
+              </div>
+              <div class="muted">Select a date to see travel ideas, events, lodging, and weather hooks.</div>
+            </div>
+          </div>
+
+          <div class="sidePanel__card glass">
+            <div class="sidePanel__title">Itinerary (placeholder)</div>
+            <div class="sidePanel__body">
+              <div class="itineraryRow">
+                <button id="kq-add-itinerary" class="cta" type="button">
+                  <span class="cta__icon" aria-hidden="true">＋</span>
+                  Add selected to itinerary
+                </button>
+              </div>
+              <div id="kq-itinerary" class="itineraryList" role="list"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="foot">
+        <div class="foot__hint">
+          Drop-in use: include <code>styles.css</code> and <code>calendar.js</code>, then mount into your container with <code>new KingdomQuestCalendar(...)</code>.
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="calendar.js"></script>
+  </body>
+</html>

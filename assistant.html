@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KingdomQuest — Assistant Widget Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg0: #070a12;
+        --bg1: #0b1430;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, Segoe UI, Inter, Arial;
+        color: rgba(255, 255, 255, 0.9);
+        background: radial-gradient(1200px 800px at 15% 15%, rgba(96, 165, 250, 0.2), transparent 55%),
+          radial-gradient(900px 700px at 80% 30%, rgba(110, 231, 183, 0.16), transparent 55%),
+          linear-gradient(180deg, var(--bg0), var(--bg1));
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 16px 120px 16px;
+      }
+      .hero {
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 18px 18px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0 0 8px 0;
+        font-size: clamp(26px, 4vw, 38px);
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 10px 0;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+      }
+      .grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .card {
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 14px 14px;
+      }
+      .card b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      @media (max-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="assistant.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <h1>KingdomQuest | Discover Lesotho</h1>
+        <p>
+          This page stays visible while the assistant floats at the bottom-right. Click the icon, drag the header,
+          resize the corner, and try: <b>weather</b>, <b>itinerary</b>, <b>events</b>, or upload a file.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <b>Try these prompts</b>
+            <div>- 5-day itinerary: Maseru → Semonkong → Maletsunyane Falls → Mokhotlong</div>
+            <div>- Best Basotho cuisine to try and where</div>
+            <div>- Safety + transport advice for winter travel</div>
+          </div>
+          <div class="card">
+            <b>Keyboard</b>
+            <div>- Enter sends</div>
+            <div>- Shift+Enter newline</div>
+            <div>- ↑/↓ selects quick actions</div>
+            <div>- Esc closes</div>
+          </div>
+          <div class="card">
+            <b>Hooks</b>
+            <div>- AI router (OpenAI/Gemini)</div>
+            <div>- File analyzer (PDF/image/CSV/JSON)</div>
+            <div>- Weather + events providers</div>
+            <div>- Itinerary export (PDF/HTML)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assistant.js"></script>
+    <script>
+      // Demo-only: wire a simple router that echoes + stylizes.
+      window.KQAssistant.init({
+        brandName: "KingdomQuest",
+        brandSubtitle: "Discover Lesotho • Your poetic travel companion",
+        startOpen: false,
+        aiRouter: async ({ locale, messages, intent, attachments, link }) => {
+          const last = [...messages].reverse().find((m) => m.role === "user")?.content || "";
+          const head =
+            locale === "fr"
+              ? "Très bien. Voici un premier éclat—"
+              : locale === "st"
+                ? "Ho lokile. Mona ke leseli la pele—"
+                : "Very well. Here is the first glint—";
+          const hints = [];
+          if (intent) hints.push(`Intent: ${intent}`);
+          if (attachments?.length) hints.push(`Files: ${attachments.map((a) => a.name).join(", ")}`);
+          if (link) hints.push(`Link: ${link}`);
+          return `${head}\n\nYou asked:\n“${last}”\n\n- I can recommend routes, culture, lodging, cuisine, and events.\n- Ask for an itinerary with dates and budget.\n\n${hints.length ? "\n—\n" + hints.join("\n") : ""}`;
+        },
+      });
+    </script>
+  </body>
+</html>
+

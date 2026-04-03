@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KingdomQuest | Lesotho Cuisine</title>
+  <link rel="stylesheet" href="cuisine.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+  <main class="app">
+    <header class="topbar surface tight">
+      <div class="brand glow-heading">KingdomQuest <span>| Lesotho Cuisine</span></div>
+      <div class="auth-wrap">
+        <div class="auth-status" id="authStatus" aria-live="polite">Traveler status: Guest</div>
+        <button class="btn ghost" id="toggleAuthBtn" type="button" aria-label="Toggle sign in status">Sign In</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Where Mountain Winds Season Every Feast</h1>
+          <p>
+            Embark on a culinary journey across Lesotho, where each district whispers flavors of tradition, spice, and mountain breeze.
+            Below you will find classic dishes, street favorites, well-loved restaurants, and a directory you can narrow with a few taps when you need to.
+          </p>
+          <div class="legend-inline" aria-label="Service legend">
+            <h2>How to read the listings</h2>
+            <div class="legend-items">
+              <span class="badge book" aria-label="Table Booking available">📅 Table Booking</span>
+              <span class="badge delivery" aria-label="Delivery available">🛵 Delivery</span>
+              <span class="badge pickup" aria-label="Pickup available">🧺 Pickup</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-controls" aria-label="Adjust hero and page display">
+          <h2>Display</h2>
+          <div class="control-row">
+            <label for="heroContrast">Photo contrast <output id="heroContrastVal">100%</output></label>
+            <input id="heroContrast" type="range" min="80" max="140" value="100" aria-valuemin="80" aria-valuemax="140" aria-valuenow="100" />
+          </div>
+          <div class="control-row">
+            <label for="pageZoom">Text size <output id="pageZoomVal">100%</output></label>
+            <input id="pageZoom" type="range" min="85" max="125" value="100" step="5" aria-valuemin="85" aria-valuemax="125" aria-valuenow="100" />
+          </div>
+          <div class="control-row">
+            <span class="refine-label" style="margin-bottom:0">Color mode</span>
+            <div class="mode-row" role="group" aria-label="Theme">
+              <button type="button" class="btn ghost mode-btn" id="modeDarkBtn" aria-pressed="true">Dark</button>
+              <button type="button" class="btn ghost mode-btn" id="modeLightBtn" aria-pressed="false">Light</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-section surface glow-edge" aria-labelledby="trad-heading">
+      <h2 id="trad-heading">Traditional cuisine</h2>
+      <p class="lead">
+        Heritage cooking built on sorghum, maize, slow-simmered stews, and harvest bowls — the flavors most Basotho kitchens grew up with.
+      </p>
+      <div class="dish-grid" id="traditionalGrid"></div>
+    </section>
+
+    <section class="page-section surface glow-edge" aria-labelledby="street-heading">
+      <h2 id="street-heading">Famous street bites</h2>
+      <p class="lead">
+        Handheld, sizzling plates you will find at markets and roadside stalls: skewers, vetkoek, smoked fish, and trout from the highland streams.
+      </p>
+      <div class="street-grid" id="streetGrid"></div>
+    </section>
+
+    <section class="page-section surface glow-edge" aria-labelledby="reviewed-heading">
+      <h2 id="reviewed-heading">Most reviewed restaurants</h2>
+      <p class="lead">
+        Places visitors return to again and again. Select a name to see the menu and book a table.
+      </p>
+      <ul class="simple-venues" id="topReviewedList"></ul>
+    </section>
+
+    <section class="page-section surface glow-edge" aria-labelledby="must-heading">
+      <h2 id="must-heading">Must-try dishes</h2>
+      <p class="lead">
+        If you are not sure where to start, seek these plates when you browse the restaurants below.
+      </p>
+      <div class="must-wrap" id="mustTryRow"></div>
+      <div style="margin-top: 1rem;">
+        <a class="inline-link" href="#discover">Browse all restaurants →</a>
+      </div>
+    </section>
+
+    <section class="page-section surface glow-edge" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">What People Say About Our Food</h2>
+      <p class="lead">
+        Real experiences from fellow travelers and food lovers who discovered the heart of Lesotho through our cuisine.
+      </p>
+      <div class="reviews-section">
+        <div class="carousel-container" id="reviewCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Review cards will be dynamically added here -->
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="pauseBtn" aria-label="Pause carousel">⏸</button>
+          <button class="carousel-btn" id="playBtn" aria-label="Play carousel" style="display:none;">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory surface glow-edge" id="discover">
+      <div class="page-section" style="margin:0;padding:1.25rem 1.35rem 0">
+        <div class="glow-bar"></div>
+        <h2 class="directory-heading" id="directory-title">Restaurant directory</h2>
+        <p class="lead" style="margin-bottom:1rem">Start exploring by selecting districts, services, or cuisine preferences below. Restaurants will appear once you apply filters.</p>
+      </div>
+
+      <div class="refine" style="border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; box-shadow: 0 0 28px -8px var(--glow-magenta); margin-bottom: 1.25rem;">
+        <div class="refine-body" style="padding: 18px;">
+          <div class="refine-block">
+            <label class="dropdown-label" for="districtSelect">District — pick your preferred district</label>
+            <select id="districtSelect" class="dropdown-field" aria-labelledby="lbl-districts">
+              <option value="">All districts</option>
+            </select>
+          </div>
+          <div class="refine-block">
+            <label class="dropdown-label" for="serviceSelect">Services — choose required services</label>
+            <select id="serviceSelect" class="dropdown-field" aria-labelledby="lbl-services">
+              <option value="">All services</option>
+            </select>
+          </div>
+          <div class="refine-block">
+            <label class="dropdown-label" for="countrySelect">Optional pairing idea</label>
+            <select id="countrySelect" class="dropdown-field" aria-labelledby="lbl-country">
+              <option value="">Any country</option>
+            </select>
+          </div>
+          <p class="refine-hint">Select your preferences to discover restaurants. Each filter helps narrow down the perfect dining experience.</p>
+          <button class="btn ghost" id="clearFiltersBtn" type="button">Clear all choices</button>
+        </div>
+      </div>
+
+      <div class="grid-wrap page-section" style="padding-top:0">
+        <div class="stats-row" id="resultsCount" aria-live="polite"></div>
+        <section class="grid" id="restaurantGrid" aria-label="Restaurant cards"></section>
+        <div class="empty" id="emptyState" hidden>No restaurants match those choices. Try clearing a filter or picking a different district.</div>
+      </div>
+    </section>
+
+    <footer>&copy; 2026 KingdomQuest | Lesotho Cuisine. Crafted for dreamers, diners, and mountain-hearted wanderers.</footer>
+  </main>
+
+  <section class="modal" id="restaurantModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Restaurant details modal">
+    <div class="modal-panel" role="document">
+      <div class="modal-top">
+        <div>
+          <h2 id="modalTitle" style="margin:0;"></h2>
+          <p id="modalSubtitle" class="hint" style="margin-top:4px;"></p>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close restaurant details">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="well">
+          <p id="modalDescription" class="hint"></p>
+          <h3 style="margin:10px 0 8px;">Menu of Enchanted Plates</h3>
+          <div class="menu-grid" id="menuGrid"></div>
+          <div class="split" style="margin-top:10px;">
+            <div class="well">
+              <strong>Most Ordered</strong>
+              <ul id="mostOrderedList"></ul>
+            </div>
+            <div class="well">
+              <strong>Suggested by Your Chosen Country</strong>
+              <ul id="countrySuggestedList"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="well">
+          <h3 style="margin-top:0;">Reserve Your Table of Wonder</h3>
+          <p class="hint">Choose your dining moment and send your request through the royal kitchen gate.</p>
+          <div class="auth-msg" id="authPrompt">
+            You are currently a guest. Please sign in to submit this reservation.
+          </div>
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="split">
+                <div class="field">
+                  <label for="checkIn">Check-In</label>
+                  <input id="checkIn" name="checkIn" type="datetime-local" aria-label="Check in date and time" required />
+                  <div class="error" id="checkInError"></div>
+                </div>
+                <div class="field">
+                  <label for="checkOut">Check-Out</label>
+                  <input id="checkOut" name="checkOut" type="datetime-local" aria-label="Check out date and time" required />
+                  <div class="error" id="checkOutError"></div>
+                </div>
+              </div>
+              <div class="split">
+                <div class="field">
+                  <label for="mealType">Room/Meal Selection</label>
+                  <select id="mealType" name="mealType" aria-label="Meal selection" required>
+                    <option value="">Select an option</option>
+                    <option value="royal-breakfast">Royal Breakfast Hall</option>
+                    <option value="mountain-lunch">Mountain Lunch Terrace</option>
+                    <option value="starlit-dinner">Starlit Dinner Chamber</option>
+                    <option value="chef-table">Chef's Fireside Table</option>
+                  </select>
+                  <div class="error" id="mealTypeError"></div>
+                </div>
+                <div class="field">
+                  <label for="guests">Number of Guests</label>
+                  <input id="guests" name="guests" type="number" min="1" max="20" value="2" aria-label="Number of guests" required />
+                  <div class="error" id="guestsError"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="notes">Notes for the Kitchen</label>
+                <textarea id="notes" name="notes" placeholder="Allergies, celebration details, preferred seating..." aria-label="Additional notes"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="submitBookingBtn" type="submit" aria-label="Submit booking form">Submit Request</button>
+              <button class="btn ghost" id="cancelBookingBtn" type="button" aria-label="Cancel booking and close modal">Cancel</button>
+            </div>
+            <div class="success" id="bookingSuccess" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="cuisine.js"></script>
+</body>
+</html>

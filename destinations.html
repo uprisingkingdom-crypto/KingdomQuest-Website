@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyanta | Immersive Destination Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="destinations.css" />
+</head>
+<body>
+  <header class="hero parallax" id="hero">
+    <div class="hero-mist" aria-hidden="true"></div>
+    <div class="hero-sparkles" aria-hidden="true"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Wander &amp; wonder</p>
+      <h1>Places that stay with you.</h1>
+      <p id="momentLabel" class="moment-label"></p>
+      <p class="hero-lede">Follow light on water, stone, and sky—then step closer. This is a slow browse, not a control room.</p>
+      <div class="hero-cta">
+        <button id="showFavoritesBtn" class="btn btn-primary">Saved moments</button>
+        <button type="button" id="surpriseBtn" class="btn btn-ghost">Surprise me</button>
+        <button id="resetFiltersBtnTop" class="btn btn-ghost">Clear the path</button>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll to explore</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="refine-section" aria-label="Find destinations">
+      <div class="section-heading">
+        <h2 class="section-title">Shape your wander</h2>
+        <p class="section-sub">Search and nudge the mood—filters stay soft so the places stay loud.</p>
+      </div>
+
+      <div class="refine-inner">
+        <div class="search-wrap">
+          <label for="searchInput" class="visually-hidden">Search destinations</label>
+          <input id="searchInput" type="text" placeholder="Where does your curiosity pull you?" autocomplete="off" />
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="districtFilter">District</label>
+            <select id="districtFilter"></select>
+          </div>
+          <div class="field">
+            <label for="typeFilter">Mood</label>
+            <select id="typeFilter">
+              <option value="all">Every kind of place</option>
+              <option value="Natural">Natural</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Historical">Historical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ratingFilter">At least this loved</label>
+            <select id="ratingFilter">
+              <option value="0">Any warmth</option>
+              <option value="4.5">4.5+</option>
+              <option value="4.0">4.0+</option>
+              <option value="3.5">3.5+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="distanceFilter">How far today</label>
+            <select id="distanceFilter">
+              <option value="any">Any distance</option>
+              <option value="5">Within 5 km</option>
+              <option value="10">Within 10 km</option>
+              <option value="20">Within 20 km</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortSelect">Order stories</label>
+            <select id="sortSelect">
+              <option value="rating">Most loved first</option>
+              <option value="reviews">Most talked about</option>
+              <option value="alpha">A–Z by name</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <div id="activeChips" class="chips"></div>
+          <div class="meta-actions">
+            <span id="resultsCount" class="results-line">0 places</span>
+            <button id="resetFiltersBtn" type="button" class="btn btn-text">Start fresh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section" aria-labelledby="places-heading">
+      <div class="section-heading section-heading--inline">
+        <h2 id="places-heading" class="section-title">Places calling you</h2>
+        <p class="section-sub">Tap a card to open the full story—photos, seasons, and what’s nearby.</p>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section class="map-section parallax-map" aria-labelledby="map-heading">
+      <div class="map-section-inner">
+        <div class="map-copy">
+          <p class="eyebrow eyebrow--dim">The living atlas</p>
+          <h2 id="map-heading" class="section-title section-title--light">Feel the kingdom under your feet</h2>
+          <p class="map-lede">Hover a glow for a whisper of the place—tap to arrive. No side panels, no widgets—just the route between wonders.</p>
+        </div>
+        <div id="map" class="map map--immersive">
+          <div class="map-layer"></div>
+          <svg id="mapRoutes" class="map-routes" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="destinationModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal glass">
+      <button id="closeModalBtn" class="modal-close" aria-label="Close modal">✕</button>
+      <div class="modal-gallery">
+        <img id="modalImage" src="" alt="Destination" />
+        <div class="carousel-nav">
+          <button id="prevSlideBtn" class="carousel-btn">‹</button>
+          <div id="carouselDots" class="carousel-dots"></div>
+          <button id="nextSlideBtn" class="carousel-btn">›</button>
+        </div>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-head">
+          <div>
+            <h3 id="modalTitle"></h3>
+            <p id="modalSubline"></p>
+          </div>
+          <button id="modalFavBtn" class="fav-btn">♡</button>
+        </div>
+
+        <p id="modalDescription" class="modal-description"></p>
+
+        <div class="info-row">
+          <span id="modalType" class="badge"></span>
+          <span id="modalRating" class="badge"></span>
+          <span id="modalDistance" class="badge"></span>
+        </div>
+
+        <div class="seasonal glass-lite">
+          <h4>Seasonal Info & Advice</h4>
+          <p id="modalSeason"></p>
+          <p id="modalAdvice"></p>
+        </div>
+
+        <div class="service-section">
+          <div class="service-head">
+            <h4>Nearby Services</h4>
+            <select id="serviceSelect"></select>
+          </div>
+          <div id="serviceList" class="service-list"></div>
+        </div>
+
+        <div class="review-section">
+          <h4>Traveler Reviews</h4>
+          <div id="reviewList" class="review-list"></div>
+        </div>
+
+        <div class="modal-share-row">
+          <button type="button" id="copyPlaceLinkBtn" class="btn btn-text">Copy link to this place</button>
+          <span class="modal-hint">Esc to close · ← → for photos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="destinations.js"></script>
+</body>
+</html>

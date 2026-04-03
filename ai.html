@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lesotho — Majestic Journey</title>
+  
+  <!-- Preconnect to fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  
+  <!-- Leaflet map library -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="ai.css" />
+</head>
+
+<body>
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-split">
+      <div class="hero-split__visual" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=85"
+          alt=""
+          width="900"
+          height="1100"
+          loading="eager"
+          class="hero-split__img"
+        />
+      </div>
+      <div class="hero-split__content">
+        <p class="hero-split__eyebrow" data-i18n="eyebrow">Kingdom in the Sky</p>
+        <h1 class="hero-split__title" data-i18n="title">Lesotho — Majestic Journey</h1>
+        <p class="hero-split__copy" data-i18n="tagline">Where clouds meet peaks, and every path tells a story.</p>
+        <a href="#section-plan" class="btn-solid">Start planning</a>
+      </div>
+    </section>
+
+    <!-- Promo Tiles -->
+    <section class="promo-pair" aria-label="Featured regions">
+      <a href="#section-plan" class="promo-tile">
+        <div class="promo-tile__media">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="" loading="lazy" />
+        </div>
+        <div class="promo-tile__text">
+          <span class="promo-tile__label">Highlands</span>
+          <span class="promo-tile__accent">Peaks &amp; passes</span>
+          <span class="promo-tile__hint">Dam views, trails, thin air</span>
+        </div>
+      </a>
+      <a href="#section-plan" class="promo-tile">
+        <div class="promo-tile__media">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="" loading="lazy" />
+        </div>
+        <div class="promo-tile__text">
+          <span class="promo-tile__label">Culture &amp; towns</span>
+          <span class="promo-tile__accent">Markets &amp; heritage</span>
+          <span class="promo-tile__hint">Maseru, Morija, local rhythm</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Smart Alerts -->
+    <div id="smart-alerts" class="alerts-wrap" role="status" aria-live="polite"></div>
+
+    <!-- Plan & Map Section (Horizontal Layout) -->
+    <section id="section-plan" class="page-section page-section--tint">
+      <header class="section-heading section-heading--standalone">
+        <span class="section-heading__eyebrow">Your preferences</span>
+        <h2 class="section-heading__title">Shape the route</h2>
+        <p class="section-heading__lede">Choose a district, pace, and interests — then generate a draft you can refine.</p>
+      </header>
+
+      <div class="container-wide">
+        <div class="plan-and-map-grid">
+          <!-- Plan Form (Left) -->
+          <div class="plan-form-section">
+            <div class="plan-grid">
+              <div class="plan-grid__row">
+                <div class="plan-field">
+                  <label for="district-dropdown" data-i18n="districtLabel">District</label>
+                  <select id="district-dropdown">
+                    <option value="maseru">Maseru</option>
+                    <option value="leribe">Leribe</option>
+                    <option value="berea">Berea</option>
+                    <option value="mafeteng">Mafeteng</option>
+                    <option value="mohaleshoek">Mohale's Hoek</option>
+                    <option value="quthing">Quthing</option>
+                    <option value="qachasnek">Qacha's Nek</option>
+                    <option value="mokhotlong">Mokhotlong</option>
+                    <option value="thabatseka" selected>Thaba-Tseka</option>
+                    <option value="buthabuthe">Butha-Buthe</option>
+                  </select>
+                </div>
+                <div class="plan-field plan-field--narrow">
+                  <label for="trip-days" data-i18n="daysLabel">Days</label>
+                  <input type="number" id="trip-days" min="1" max="14" value="4" />
+                </div>
+                <div class="plan-field">
+                  <label for="travel-style" data-i18n="styleLabel">Travel style</label>
+                  <select id="travel-style">
+                    <option value="slow" data-i18n-opt="styleSlow">Slow</option>
+                    <option value="balanced" selected data-i18n-opt="styleBalanced">Balanced</option>
+                    <option value="bold" data-i18n-opt="styleBold">Bold</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Interests Fieldset -->
+              <fieldset class="interests-fieldset">
+                <legend data-i18n="interestsLegend">Interests</legend>
+                <div class="interests-row">
+                  <label class="chk"><input type="checkbox" name="interest" value="heritage" id="interest-heritage" /> <span data-i18n="intHeritage">Heritage</span></label>
+                  <label class="chk"><input type="checkbox" name="interest" value="nature" id="interest-nature" checked /> <span data-i18n="intNature">Nature</span></label>
+                  <label class="chk"><input type="checkbox" name="interest" value="adventure" id="interest-adventure" checked /> <span data-i18n="intAdventure">Adventure</span></label>
+                  <label class="chk"><input type="checkbox" name="interest" value="cuisine" id="interest-cuisine" /> <span data-i18n="intCuisine">Cuisine</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Plan Actions -->
+              <div class="plan-actions">
+                <button type="button" id="generate-itinerary" class="btn-solid" data-i18n="generateBtn">Generate itinerary</button>
+                <span class="plan-actions__meta">
+                  <label class="inline-check"><input type="checkbox" id="toggle-routes" checked /> <span data-i18n="routesLayer">Routes on map</span></label>
+                  <label class="inline-check"><input type="checkbox" id="toggle-weather" checked /> <span data-i18n="weatherLayer">Weather tint</span></label>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map (Right) -->
+          <div class="map-section">
+            <div class="map-frame">
+              <div id="map" class="map-root" role="application" aria-label="Interactive map of Lesotho"></div>
+              <div id="map-legend" class="map-legend"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="section-journey" class="page-section page-section--tint">
+      <div class="container">
+        <header class="section-heading section-heading--center">
+          <span class="section-heading__eyebrow">Your journey</span>
+          <h2 class="section-heading__title" data-i18n="itineraryTitle">Your days</h2>
+          <p class="section-heading__lede" data-i18n="reorderHint">Filter by day or adjust the order below.</p>
+        </header>
+        
+        <div class="day-toolbar">
+          <div id="day-filters" class="day-filters"></div>
+          <div class="day-actions">
+            <button type="button" id="add-day" class="btn-ghost" data-i18n="addDay">Add day</button>
+            <button type="button" id="remove-day" class="btn-ghost btn-ghost--muted" data-i18n="removeDay">Remove day</button>
+          </div>
+        </div>
+        
+        <div id="itinerary-cards" class="itinerary-grid"></div>
+      </div>
+    </section>
+
+    <!-- Help Section -->
+    <section id="section-help" class="page-section">
+      <div class="container container--narrow">
+        <header class="section-heading">
+          <span class="section-heading__eyebrow">Travel help</span>
+          <h2 class="section-heading__title" data-i18n="askTitle">Ask a question</h2>
+        </header>
+        
+        <form class="ask-row" id="ask-form">
+          <input type="text" id="travel-question" name="q" placeholder="Transport, safety, culture…" data-i18n-placeholder="askPlaceholder" autocomplete="off" />
+          <button type="submit" class="btn-solid btn-solid--narrow" data-i18n="askBtn">Ask</button>
+        </form>
+        <div id="ask-output" class="answer" hidden></div>
+
+        <div class="help-content">
+          <h3 class="help-subtitle" data-i18n="tripTitle">Your trip summary</h3>
+          <div class="download-buttons">
+            <button type="button" id="download-pdf" class="btn-outline btn-download" aria-label="Download itinerary as PDF">
+              <span class="btn-download__icon">📄</span>
+              Download as PDF
+            </button>
+            <button type="button" id="download-png" class="btn-outline btn-download" aria-label="Download itinerary as PNG">
+              <span class="btn-download__icon">🖼️</span>
+              Download as PNG
+            </button>
+            <button type="button" id="download-json" class="btn-outline btn-download" aria-label="Download itinerary as JSON">
+              <span class="btn-download__icon">📋</span>
+              Download as JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Download Notification -->
+  <div id="download-notification" class="download-notification" hidden>
+    <p id="notification-text" class="notification-text"></p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- html2pdf library for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- html2canvas for PNG generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Script files -->
+  <script src="ai.js"></script>
+</body>
+</html>

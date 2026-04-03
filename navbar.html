@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KingdomQuest — Glass Navbar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="navbar.css" />
+  </head>
+  <body>
+
+    <header class="siteHeader">
+      <nav class="kqNav" aria-label="Primary">
+        <a class="kqBrand" href="#" aria-label="KingdomQuest home">
+          <span class="kqBrand__mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2l8 4v6c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6l8-4Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+              <path
+                d="M8.5 11.5h7M9.5 9l2.5 7 2.5-7"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="kqBrand__text">KingdomQuest</span>
+        </a>
+
+        <div class="kqNav__rail" role="menubar">
+          <div class="kqNav__items" id="kqNavItems">
+            <!-- Buttons are icons-only by default; labels reveal on hover or when active -->
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="home"
+              aria-current="page"
+              aria-label="Home"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 10.5 12 4l8 6.5V20a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 20v-9.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.5 21.5v-6.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6.2"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="home">Home</span>
+            </button>
+
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="destinations"
+              aria-label="Destinations"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="destinations">Destinations</span>
+            </button>
+
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="lodging"
+              aria-label="Lodging"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4.5 10.5V21m0-6h15V21m0-10.5-7.5-6-7.5 6"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.2 21v-5.2a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1V21"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="lodging">Lodging</span>
+            </button>
+
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="about"
+              aria-label="About"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="M12 10.8V17"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M12 7.4h.01"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="about">About</span>
+            </button>
+
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="events"
+              aria-label="Events"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 4v3M17 4v3M5.5 8.5h13M6.5 21h11A2 2 0 0 0 19.5 19V7.5A2 2 0 0 0 17.5 5.5h-11A2 2 0 0 0 4.5 7.5V19A2 2 0 0 0 6.5 21Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8.5 12.2h2.6M8.5 15.8h6.9"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="events">Events</span>
+            </button>
+
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="guide"
+              aria-label="Guide"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 4.8h8.5A2.5 2.5 0 0 1 18 7.3V21H7A2.5 2.5 0 0 1 4.5 18.5V7.3A2.5 2.5 0 0 1 7 4.8Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 9h7M8 12h7M8 15h5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="guide">Guide</span>
+            </button>
+
+            <button
+              class="kqItem"
+              type="button"
+              role="menuitem"
+              data-key="transport"
+              aria-label="Transport"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 16.5V7.8A3.8 3.8 0 0 1 10.8 4h2.4A3.8 3.8 0 0 1 17 7.8v8.7"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M6 16.5h12a2 2 0 0 1 2 2v.5H4v-.5a2 2 0 0 1 2-2Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 12.2h8"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M8.3 21.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4ZM15.7 21.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              <span class="kqItem__label" data-i18n="transport">Transport</span>
+            </button>
+          </div>
+
+          <!-- Search (expands on click) -->
+          <div class="kqSearch" id="kqSearch">
+            <button
+              class="kqIconBtn"
+              type="button"
+              id="kqSearchToggle"
+              aria-label="Search"
+              aria-expanded="false"
+            >
+              <span class="kqItem__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="M16.7 16.7 21 21"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <div class="kqSearch__fieldWrap" aria-hidden="true">
+              <label class="srOnly" for="kqSearchInput">Search KingdomQuest</label>
+              <input
+                class="kqSearch__input"
+                id="kqSearchInput"
+                type="search"
+                placeholder="Search…"
+                autocomplete="off"
+              />
+              <button
+                class="kqIconBtn kqIconBtn--ghost"
+                type="button"
+                id="kqSearchClose"
+                aria-label="Close search"
+              >
+                <span class="kqItem__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <span class="kqUnderline" id="kqUnderline" aria-hidden="true"></span>
+        </div>
+      </nav>
+    </header>
+
+    <script src="navbar.js"></script>
+  </body>
+</html>

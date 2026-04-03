@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>KingdomQuest • Dashboard</title>
+
+    <!-- App styles -->
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <!-- Charts (animated) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Background ambiance -->
+    <div class="kq-ambient" aria-hidden="true">
+      <div class="kq-ambient__blob kq-ambient__blob--a"></div>
+      <div class="kq-ambient__blob kq-ambient__blob--b"></div>
+      <div class="kq-ambient__grain"></div>
+    </div>
+
+    <!-- App shell -->
+    <div class="app" id="appRoot">
+      <!-- Sidebar / Mobile nav -->
+      <aside class="sidebar" aria-label="Primary">
+        <!-- Brand -->
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">KQ</div>
+          <div class="brand__text">
+            <div class="brand__name">KingdomQuest</div>
+            <div class="brand__tag">Adventures & Stays</div>
+          </div>
+        </div>
+
+        <!-- Role switcher -->
+        <section class="panel panel--soft" aria-label="User type">
+          <div class="panel__header">
+            <div class="panel__title">Dashboard Mode</div>
+            <div class="panel__hint">Switch views</div>
+          </div>
+          <div class="segmented" role="group" aria-label="Select user type">
+            <button class="segmented__btn" type="button" data-role="traveler" aria-pressed="true">
+              Traveler
+            </button>
+            <button class="segmented__btn" type="button" data-role="owner" aria-pressed="false">
+              Property Owner
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary navigation -->
+        <nav class="nav" aria-label="Dashboard sections">
+          <!-- Traveler tabs -->
+          <div class="nav__group" data-nav-scope="traveler">
+            <div class="nav__label">Traveler</div>
+            <button class="nav__item is-active" type="button" data-tab="trips">
+              <span class="nav__icon" aria-hidden="true">🧭</span>
+              <span class="nav__text">My Trips</span>
+              <span class="badge badge--dot" data-badge="trips" aria-label="New items"></span>
+            </button>
+            <button class="nav__item" type="button" data-tab="favorites">
+              <span class="nav__icon" aria-hidden="true">🍜</span>
+              <span class="nav__text">Favorites</span>
+              <span class="badge" data-badge="favorites" aria-label="Favorites count">7</span>
+            </button>
+            <button class="nav__item" type="button" data-tab="profile">
+              <span class="nav__icon" aria-hidden="true">👑</span>
+              <span class="nav__text">Profile</span>
+            </button>
+          </div>
+
+          <!-- Owner tabs -->
+          <div class="nav__group is-hidden" data-nav-scope="owner">
+            <div class="nav__label">Owner</div>
+            <button class="nav__item is-active" type="button" data-tab="owner-overview">
+              <span class="nav__icon" aria-hidden="true">🏰</span>
+              <span class="nav__text">Overview</span>
+              <span class="badge badge--dot" data-badge="owner" aria-label="New items"></span>
+            </button>
+            <button class="nav__item" type="button" data-tab="owner-listings">
+              <span class="nav__icon" aria-hidden="true">🗝️</span>
+              <span class="nav__text">Listings</span>
+              <span class="badge" data-badge="listings" aria-label="Listings count">3</span>
+            </button>
+            <button class="nav__item" type="button" data-tab="owner-analytics">
+              <span class="nav__icon" aria-hidden="true">📈</span>
+              <span class="nav__text">Analytics</span>
+            </button>
+            <button class="nav__item" type="button" data-tab="profile">
+              <span class="nav__icon" aria-hidden="true">👑</span>
+              <span class="nav__text">Profile</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Footer actions -->
+        <div class="sidebar__footer">
+          <!-- Theme toggle -->
+          <button class="btn btn--ghost btn--wide" id="themeToggle" type="button" aria-label="Toggle dark or light mode">
+            <span class="btn__icon" aria-hidden="true">🌗</span>
+            <span class="btn__text">Dark / Light</span>
+          </button>
+
+          <!-- Settings -->
+          <button class="btn btn--ghost btn--wide" id="settingsBtn" type="button">
+            <span class="btn__icon" aria-hidden="true">⚙️</span>
+            <span class="btn__text">Account Settings</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main">
+        <!-- Top bar -->
+        <header class="topbar">
+          <!-- Mobile menu toggle -->
+          <button class="icon-btn topbar__menu" id="mobileMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <!-- Search -->
+          <div class="search" role="search">
+            <span class="search__icon" aria-hidden="true">🔎</span>
+            <input
+              class="search__input"
+              type="search"
+              placeholder="Search trips, places, bookings…"
+              aria-label="Search"
+              id="searchInput"
+            />
+            <button class="search__clear" type="button" id="searchClearBtn" aria-label="Clear search">✕</button>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="topbar__actions">
+            <!-- Notifications -->
+            <button class="icon-btn" id="notifBtn" type="button" aria-haspopup="dialog" aria-controls="notifPopover" aria-expanded="false">
+              <span aria-hidden="true">🔔</span>
+              <span class="badge badge--floating" id="notifCount" aria-label="Notifications count">4</span>
+            </button>
+
+            <!-- Profile chip -->
+            <button class="profile-chip" id="profileChipBtn" type="button" aria-haspopup="dialog" aria-controls="profilePopover" aria-expanded="false">
+              <img
+                class="avatar"
+                id="profileAvatar"
+                src="https://api.dicebear.com/9.x/thumbs/svg?seed=KingdomQuest"
+                alt="Profile picture"
+                width="40"
+                height="40"
+              />
+              <div class="profile-chip__meta">
+                <div class="profile-chip__name" id="profileName">Ari Stormrider</div>
+                <div class="profile-chip__tier">
+                  <span class="pill pill--spark" id="profileTier">Royal Traveler</span>
+                </div>
+              </div>
+              <span class="profile-chip__caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Traveler dashboard -->
+        <section class="content" id="travelerView" data-role-view="traveler">
+          <!-- Summary row -->
+          <div class="grid grid--summary">
+            <!-- Travel stats panel -->
+            <section class="card card--glow">
+              <div class="card__header">
+                <div class="card__title">Travel Summary</div>
+                <div class="card__subtitle">Your KingdomQuest journey so far</div>
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat__label">Trips booked</div>
+                  <div class="stat__value" data-count-to="12" data-count-suffix="">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Total spent</div>
+                  <div class="stat__value" data-count-to="2840" data-count-prefix="$">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Saved itineraries</div>
+                  <div class="stat__value" data-count-to="6">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Favorite cuisines</div>
+                  <div class="stat__value" data-count-to="9">0</div>
+                </div>
+              </div>
+
+              <!-- Charts -->
+              <div class="charts">
+                <div class="chart-card">
+                  <div class="chart-card__title">Spend by Category</div>
+                  <canvas id="travelerSpendChart" height="160" aria-label="Spending chart" role="img"></canvas>
+                </div>
+                <div class="chart-card">
+                  <div class="chart-card__title">Trip Status</div>
+                  <canvas id="travelerStatusChart" height="160" aria-label="Trip status chart" role="img"></canvas>
+                </div>
+              </div>
+            </section>
+
+            <!-- Notifications / Upcoming -->
+            <section class="card">
+              <div class="card__header card__header--split">
+                <div>
+                  <div class="card__title">Upcoming</div>
+                  <div class="card__subtitle">Next adventures & reminders</div>
+                </div>
+                <button class="btn btn--primary" type="button" id="addTripBtn">
+                  <span class="btn__icon" aria-hidden="true">＋</span>
+                  <span class="btn__text">New Plan</span>
+                </button>
+              </div>
+              <div class="list list--compact" id="upcomingList">
+                <!-- Upcoming items injected by JS -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Tabs -->
+          <section class="tabs card">
+            <div class="tabs__header" role="tablist" aria-label="Traveler tabs">
+              <button class="tabs__tab is-active" type="button" role="tab" aria-selected="true" data-panel="trips">
+                My Trips
+              </button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-panel="favorites">
+                Favorites
+              </button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-panel="profile">
+                Profile
+              </button>
+              <div class="tabs__glider" aria-hidden="true"></div>
+            </div>
+
+            <!-- Trips panel -->
+            <div class="tabs__panel is-active" id="panel-trips" role="tabpanel" data-panel="trips">
+              <div class="panel-row">
+                <div class="panel-row__left">
+                  <h2 class="h2">Saved Itineraries</h2>
+                  <p class="muted">Tap a card to expand details, notes, and quick actions.</p>
+                </div>
+                <div class="panel-row__right">
+                  <div class="chip-row" aria-label="Trip filters">
+                    <button class="chip is-active" type="button" data-filter="all">All</button>
+                    <button class="chip" type="button" data-filter="upcoming">Upcoming</button>
+                    <button class="chip" type="button" data-filter="booked">Booked</button>
+                    <button class="chip" type="button" data-filter="completed">Completed</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapsible itinerary cards -->
+              <div class="card-grid" id="itineraryGrid">
+                <!-- Itinerary cards injected by JS -->
+              </div>
+
+              <div class="split-grid">
+                <!-- Upcoming bookings -->
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Upcoming Bookings</div>
+                    <span class="pill" id="bookingCountPill">0</span>
+                  </div>
+                  <div class="list" id="bookingList"></div>
+                </section>
+
+                <!-- Past trips -->
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Past Trips</div>
+                    <span class="pill pill--soft" id="pastTripPill">0</span>
+                  </div>
+                  <div class="list" id="pastTripList"></div>
+                </section>
+              </div>
+            </div>
+
+            <!-- Favorites panel -->
+            <div class="tabs__panel" id="panel-favorites" role="tabpanel" data-panel="favorites">
+              <div class="panel-row">
+                <div class="panel-row__left">
+                  <h2 class="h2">Favorite Restaurants & Cuisines</h2>
+                  <p class="muted">Star what you love. We'll bubble it up on your next quest.</p>
+                </div>
+                <div class="panel-row__right">
+                  <button class="btn btn--ghost" type="button" id="shuffleFavBtn">
+                    <span class="btn__icon" aria-hidden="true">🔀</span>
+                    <span class="btn__text">Shuffle</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="favorites">
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Cuisines</div>
+                    <span class="pill pill--spark" id="cuisineCountPill">0</span>
+                  </div>
+                  <div class="tag-cloud" id="cuisineTags"></div>
+                </section>
+
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Restaurants</div>
+                    <span class="pill pill--soft" id="restaurantCountPill">0</span>
+                  </div>
+                  <div class="fav-grid" id="restaurantGrid"></div>
+                </section>
+              </div>
+            </div>
+
+            <!-- Profile panel -->
+            <div class="tabs__panel" id="panel-profile" role="tabpanel" data-panel="profile">
+              <div class="profile">
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Account</div>
+                    <span class="pill">Secure</span>
+                  </div>
+                  <div class="form">
+                    <label class="field">
+                      <span class="field__label">Display name</span>
+                      <input class="field__input" id="profileNameInput" type="text" value="Ari Stormrider" />
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Email</span>
+                      <input class="field__input" type="email" value="ari@kingdomquest.example" />
+                    </label>
+                    <div class="form__row">
+                      <label class="field">
+                        <span class="field__label">Home realm</span>
+                        <input class="field__input" type="text" value="Silvermere" />
+                      </label>
+                      <label class="field">
+                        <span class="field__label">Travel style</span>
+                        <select class="field__input">
+                          <option selected>Explorer</option>
+                          <option>Foodie</option>
+                          <option>Relaxer</option>
+                          <option>Backpacker</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="form__actions">
+                      <button class="btn btn--primary" type="button" id="saveProfileBtn">Save changes</button>
+                      <button class="btn btn--ghost" type="button" id="resetProfileBtn">Reset</button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Preferences</div>
+                    <span class="pill pill--soft">Personalize</span>
+                  </div>
+                  <div class="prefs">
+                    <label class="toggle">
+                      <input class="toggle__input" id="prefEmail" type="checkbox" checked />
+                      <span class="toggle__ui" aria-hidden="true"></span>
+                      <span class="toggle__text">Email me booking updates</span>
+                    </label>
+                    <label class="toggle">
+                      <input class="toggle__input" id="prefDeals" type="checkbox" checked />
+                      <span class="toggle__ui" aria-hidden="true"></span>
+                      <span class="toggle__text">Send me realm deals</span>
+                    </label>
+                    <label class="toggle">
+                      <input class="toggle__input" id="prefPublic" type="checkbox" />
+                      <span class="toggle__ui" aria-hidden="true"></span>
+                      <span class="toggle__text">Show my profile on leaderboards</span>
+                    </label>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Owner dashboard -->
+        <section class="content is-hidden" id="ownerView" data-role-view="owner">
+          <div class="grid grid--summary">
+            <!-- Owner summary -->
+            <section class="card card--glow">
+              <div class="card__header">
+                <div class="card__title">Owner Summary</div>
+                <div class="card__subtitle">Keep your castles thriving</div>
+              </div>
+
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat__label">Active listings</div>
+                  <div class="stat__value" data-count-to="3">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Bookings (30d)</div>
+                  <div class="stat__value" data-count-to="41">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Views (7d)</div>
+                  <div class="stat__value" data-count-to="1860">0</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__label">Avg rating</div>
+                  <div class="stat__value" data-count-to="4.7" data-decimals="1">0</div>
+                </div>
+              </div>
+
+              <div class="charts">
+                <div class="chart-card">
+                  <div class="chart-card__title">Bookings Trend</div>
+                  <div class="segmented segmented--mini" role="group" aria-label="Booking chart range">
+                    <button class="segmented__btn is-active" type="button" data-owner-range="daily">Daily</button>
+                    <button class="segmented__btn" type="button" data-owner-range="weekly">Weekly</button>
+                    <button class="segmented__btn" type="button" data-owner-range="monthly">Monthly</button>
+                  </div>
+                  <canvas id="ownerBookingsChart" height="150" aria-label="Bookings chart" role="img"></canvas>
+                </div>
+                <div class="chart-card">
+                  <div class="chart-card__title">Ratings Breakdown</div>
+                  <canvas id="ownerRatingsChart" height="150" aria-label="Ratings chart" role="img"></canvas>
+                </div>
+              </div>
+            </section>
+
+            <!-- Owner notifications -->
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Notifications</div>
+                <div class="card__subtitle">Bookings, messages, and review alerts</div>
+              </div>
+              <div class="notif-feed" id="ownerNotifFeed"></div>
+              <div class="card__footer">
+                <button class="btn btn--ghost" type="button" id="markAllReadBtn">Mark all read</button>
+                <button class="btn btn--primary" type="button" id="newMessageBtn">New message</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Owner tabs (mirrors sidebar) -->
+          <section class="tabs card">
+            <div class="tabs__header" role="tablist" aria-label="Owner tabs">
+              <button class="tabs__tab is-active" type="button" role="tab" aria-selected="true" data-panel="owner-overview">
+                Overview
+              </button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-panel="owner-listings">
+                Listings
+              </button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-panel="owner-analytics">
+                Analytics
+              </button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-panel="profile">
+                Profile
+              </button>
+              <div class="tabs__glider" aria-hidden="true"></div>
+            </div>
+
+            <div class="tabs__panel is-active" role="tabpanel" data-panel="owner-overview">
+              <div class="split-grid">
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Booking Stats</div>
+                    <span class="pill pill--spark">Live</span>
+                  </div>
+                  <div class="list" id="ownerBookingStats"></div>
+                </section>
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Recent Reviews</div>
+                    <span class="pill pill--soft">New</span>
+                  </div>
+                  <div class="reviews" id="ownerReviews"></div>
+                </section>
+              </div>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" data-panel="owner-listings">
+              <div class="panel-row">
+                <div class="panel-row__left">
+                  <h2 class="h2">Property Listings</h2>
+                  <p class="muted">Edit details inline with playful modal popups.</p>
+                </div>
+                <div class="panel-row__right">
+                  <button class="btn btn--primary" type="button" id="addListingBtn">
+                    <span class="btn__icon" aria-hidden="true">＋</span>
+                    <span class="btn__text">Add listing</span>
+                  </button>
+                </div>
+              </div>
+              <div class="listing-grid" id="listingGrid"></div>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" data-panel="owner-analytics">
+              <div class="panel-row">
+                <div class="panel-row__left">
+                  <h2 class="h2">Analytics</h2>
+                  <p class="muted">Explore bookings and performance over time.</p>
+                </div>
+                <div class="panel-row__right">
+                  <button class="btn btn--ghost" type="button" id="exportCsvBtn">
+                    <span class="btn__icon" aria-hidden="true">⬇</span>
+                    <span class="btn__text">Export CSV</span>
+                  </button>
+                </div>
+              </div>
+              <div class="analytics-grid">
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Views vs Bookings</div>
+                    <span class="pill">7–30d</span>
+                  </div>
+                  <canvas id="ownerViewsBookingsChart" height="220" aria-label="Views and bookings chart" role="img"></canvas>
+                </section>
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Conversion</div>
+                    <span class="pill pill--spark">Radial</span>
+                  </div>
+                  <canvas id="ownerConversionChart" height="220" aria-label="Conversion chart" role="img"></canvas>
+                </section>
+              </div>
+            </div>
+
+            <!-- Shared profile panel -->
+            <div class="tabs__panel" role="tabpanel" data-panel="profile">
+              <div class="profile">
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Account</div>
+                    <span class="pill">Secure</span>
+                  </div>
+                  <div class="form">
+                    <label class="field">
+                      <span class="field__label">Display name</span>
+                      <input class="field__input" id="ownerProfileNameInput" type="text" value="Ari Stormrider" />
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Payout method</span>
+                      <select class="field__input">
+                        <option selected>Royal Bank •••• 2048</option>
+                        <option>QuestPay •••• 1117</option>
+                        <option>Add new…</option>
+                      </select>
+                    </label>
+                    <div class="form__actions">
+                      <button class="btn btn--primary" type="button" id="saveOwnerProfileBtn">Save changes</button>
+                      <button class="btn btn--ghost" type="button" id="resetOwnerProfileBtn">Reset</button>
+                    </div>
+                  </div>
+                </section>
+                <section class="subcard">
+                  <div class="subcard__header">
+                    <div class="subcard__title">Owner Settings</div>
+                    <span class="pill pill--soft">Controls</span>
+                  </div>
+                  <div class="prefs">
+                    <label class="toggle">
+                      <input class="toggle__input" type="checkbox" checked />
+                      <span class="toggle__ui" aria-hidden="true"></span>
+                      <span class="toggle__text">Instant booking enabled</span>
+                    </label>
+                    <label class="toggle">
+                      <input class="toggle__input" type="checkbox" checked />
+                      <span class="toggle__ui" aria-hidden="true"></span>
+                      <span class="toggle__text">Auto-reply to inquiries</span>
+                    </label>
+                    <label class="toggle">
+                      <input class="toggle__input" type="checkbox" />
+                      <span class="toggle__ui" aria-hidden="true"></span>
+                      <span class="toggle__text">Hide listing when fully booked</span>
+                    </label>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- Notifications popover -->
+      <div class="popover" id="notifPopover" role="dialog" aria-label="Notifications" aria-modal="false">
+        <div class="popover__header">
+          <div class="popover__title">Notifications</div>
+          <button class="icon-btn" type="button" data-popover-close aria-label="Close notifications">✕</button>
+        </div>
+        <div class="popover__body" id="notifList"></div>
+        <div class="popover__footer">
+          <button class="btn btn--ghost" type="button" id="clearNotifBtn">Clear</button>
+          <button class="btn btn--primary" type="button" id="viewAllNotifBtn">View all</button>
+        </div>
+      </div>
+
+      <!-- Profile popover -->
+      <div class="popover" id="profilePopover" role="dialog" aria-label="Profile menu" aria-modal="false">
+        <div class="popover__header">
+          <div class="popover__title">Account</div>
+          <button class="icon-btn" type="button" data-popover-close aria-label="Close profile menu">✕</button>
+        </div>
+        <div class="popover__body">
+          <div class="mini-profile">
+            <img class="avatar avatar--lg" src="https://api.dicebear.com/9.x/thumbs/svg?seed=KingdomQuest" alt="" width="56" height="56" />
+            <div class="mini-profile__meta">
+              <div class="mini-profile__name" id="miniProfileName">Ari Stormrider</div>
+              <div class="mini-profile__sub" id="miniProfileSub">Joined: Frostfall 2025</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <button class="menu-item" type="button" id="openProfileTabBtn">
+            <span aria-hidden="true">👤</span>
+            <span>Open Profile</span>
+          </button>
+          <button class="menu-item" type="button" id="openSettingsBtn">
+            <span aria-hidden="true">⚙️</span>
+            <span>Account Settings</span>
+          </button>
+          <button class="menu-item" type="button" id="signOutBtn">
+            <span aria-hidden="true">🚪</span>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal: Account settings -->
+      <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__card" role="document">
+          <div class="modal__header">
+            <div>
+              <div class="modal__title" id="settingsTitle">Account Settings</div>
+              <div class="modal__subtitle">Security, personalization, and preferences</div>
+            </div>
+            <button class="icon-btn" type="button" data-modal-close aria-label="Close settings">✕</button>
+          </div>
+          <div class="modal__body">
+            <div class="two-col">
+              <section class="subcard subcard--flat">
+                <div class="subcard__header">
+                  <div class="subcard__title">Security</div>
+                  <span class="pill">Recommended</span>
+                </div>
+                <div class="prefs">
+                  <label class="toggle">
+                    <input class="toggle__input" type="checkbox" checked />
+                    <span class="toggle__ui" aria-hidden="true"></span>
+                    <span class="toggle__text">Enable 2‑step verification</span>
+                  </label>
+                  <label class="toggle">
+                    <input class="toggle__input" type="checkbox" />
+                    <span class="toggle__ui" aria-hidden="true"></span>
+                    <span class="toggle__text">Require sign-in for purchases</span>
+                  </label>
+                </div>
+              </section>
+              <section class="subcard subcard--flat">
+                <div class="subcard__header">
+                  <div class="subcard__title">Appearance</div>
+                  <span class="pill pill--soft">Theme</span>
+                </div>
+                <div class="prefs">
+                  <label class="toggle">
+                    <input class="toggle__input" id="modalThemeToggle" type="checkbox" />
+                    <span class="toggle__ui" aria-hidden="true"></span>
+                    <span class="toggle__text">Dark mode</span>
+                  </label>
+                  <label class="toggle">
+                    <input class="toggle__input" id="reduceMotionToggle" type="checkbox" />
+                    <span class="toggle__ui" aria-hidden="true"></span>
+                    <span class="toggle__text">Reduce motion</span>
+                  </label>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="modal__footer">
+            <button class="btn btn--ghost" type="button" data-modal-close>Close</button>
+            <button class="btn btn--primary" type="button" id="saveSettingsBtn">Save settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Listing editor -->
+      <div class="modal" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__card" role="document">
+          <div class="modal__header">
+            <div>
+              <div class="modal__title" id="listingTitle">Edit listing</div>
+              <div class="modal__subtitle">Update details and save instantly</div>
+            </div>
+            <button class="icon-btn" type="button" data-modal-close aria-label="Close listing editor">✕</button>
+          </div>
+          <div class="modal__body">
+            <form class="form" id="listingForm">
+              <input type="hidden" id="listingId" />
+              <label class="field">
+                <span class="field__label">Title</span>
+                <input class="field__input" id="listingTitleInput" type="text" required />
+              </label>
+              <div class="form__row">
+                <label class="field">
+                  <span class="field__label">Location</span>
+                  <input class="field__input" id="listingLocationInput" type="text" required />
+                </label>
+                <label class="field">
+                  <span class="field__label">Nightly rate</span>
+                  <input class="field__input" id="listingRateInput" type="number" min="1" step="1" required />
+                </label>
+              </div>
+              <div class="form__row">
+                <label class="field">
+                  <span class="field__label">Status</span>
+                  <select class="field__input" id="listingStatusInput">
+                    <option value="active">Active</option>
+                    <option value="paused">Paused</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">Instant booking</span>
+                  <select class="field__input" id="listingInstantInput">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field__label">Description</span>
+                <textarea class="field__input field__input--area" id="listingDescInput" rows="4"></textarea>
+              </label>
+            </form>
+          </div>
+          <div class="modal__footer">
+            <button class="btn btn--ghost" type="button" data-modal-close>Cancel</button>
+            <button class="btn btn--primary" type="button" id="saveListingBtn">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App scripts -->
+    <script src="dashboard.js"></script>
+  </body>
+</html>
